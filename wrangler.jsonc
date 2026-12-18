@@ -1,0 +1,8 @@
+// Publicação do site no Cloudflare (Workers). Sem etapa de build: os arquivos da raiz são o site.
+{
+  "name": "birds-site",
+  "compatibility_date": "2026-12-01",
+  "assets": {
+    "directory": "."
+  }
+}
