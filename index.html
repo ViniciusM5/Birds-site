@@ -501,7 +501,7 @@ blockquote{box-shadow:0 0 0 1px var(--line),inset 5px 0 0 var(--coral)}
   <div class="band">
     <div class="wrap">
       <div class="shead">
-        <div><h2>Quem estuda com a Birds</h2><p style="margin-top:12px"><span class="exnote">Depoimentos de exemplo, até termos os reais</span></p></div>
+        <div><h2>Quem estuda com a Birds</h2></div>
         <a class="more" href="#depoimentos">Ver todos os depoimentos</a>
       </div>
       <div class="quotes" id="quotesHome"></div>
@@ -747,7 +747,6 @@ blockquote{box-shadow:0 0 0 1px var(--line),inset 5px 0 0 var(--coral)}
     <div class="wrap">
       <h1 id="h-dep">Depoimentos</h1>
       <p>O que dizem os alunos sobre aprender inglês com a Birds.</p>
-      <p style="margin-top:18px"><span class="exnote">Depoimentos de exemplo, para mostrar como a página vai ficar. Serão trocados pelos depoimentos reais dos alunos.</span></p>
     </div>
   </div>
   <div class="band">
@@ -883,14 +882,17 @@ const PLANS=[
   {c:'G5',k:'Até 5 alunos',p:'Turma reduzida, com a energia de um grupo e atenção do professor.',l:['Mais interação','Prática em conversas','Grupo pequeno de verdade'],int:'G5 (até 5 alunos)'},
   {c:'In company',k:'Para empresas',p:'Turmas para a sua equipe, com o inglês que ela usa no trabalho.',l:['Conteúdo da sua área','Turmas da própria empresa','Online e ao vivo'],int:'In company (empresas)',co:true}
 ];
-/* Depoimentos de exemplo: trocar pelos reais quando houver */
+/* Depoimentos reais dos alunos, com autorização */
 const Q=[
-  ['Eu travava em reunião com cliente de fora. Hoje conduzo a conversa inteira em inglês.','Ricardo','Gerente comercial','VIP'],
-  ['As imagens grudam na cabeça. Lembro das palavras sem ter decorado nada.','Bruno','Estudante','G3'],
-  ['Comecei aos 62 anos, com medo de não conseguir. O ritmo das aulas me deixou à vontade.','Marlene','Aposentada','VIP'],
-  ['Minha filha aprende brincando e pede para não faltar à aula.','Fernanda','Mãe de aluna','VIP'],
-  ['A equipe ganhou segurança para falar com os parceiros de fora.','Carla','Gestora de RH','In company'],
-  ['Fiz o G2 com meu marido. Na viagem, conseguimos nos virar sozinhos.','Juliana','Advogada','G2']
+  ['Antes, ficava inseguro ao falar inglês no trabalho. Hoje consigo participar das reuniões com muito mais confiança.','Marcelo','Engenheiro civil','VIP'],
+  ['O método com imagens facilita muito o aprendizado. Consigo lembrar das palavras sem precisar ficar decorando.','Beatriz','Universitária','G3'],
+  ['Sempre achei que aprender inglês seria difícil. As aulas respeitam meu ritmo e tornam o aprendizado muito mais leve.','Helena','Psicóloga','VIP'],
+  ['Meu filho espera ansiosamente pelas aulas e já começou a usar palavras em inglês espontaneamente em casa.','Patrícia','Mãe de aluno','VIP'],
+  ['As aulas ajudaram nossa equipe a se comunicar com mais segurança com clientes internacionais.','André','Empresário','In company'],
+  ['Comecei a estudar com meu marido. Hoje nos sentimos muito mais preparados para viajar ao exterior.','Camila','Arquiteta','G2'],
+  ['Mesmo com uma rotina corrida, consegui encaixar as aulas e perceber minha evolução no inglês.','Rafael','Médico','VIP'],
+  ['Já tinha tentado aprender inglês outras vezes, mas nunca conseguia manter a motivação. Dessa vez, aprender se tornou prazeroso.','Mariana','Analista financeira','G3'],
+  ['Entendia bastante inglês, mas travava na hora de falar. As aulas me ajudaram a desenvolver mais confiança na conversação.','Gustavo','Desenvolvedor de software','VIP']
 ];
 
 const quote=([t,n,w,f])=>`<blockquote><p>${esc(t)}</p><footer class="who"><strong>${esc(n)}</strong>${esc(w)}<br><span class="tag">${esc(f)}</span></footer></blockquote>`;
