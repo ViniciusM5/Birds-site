@@ -4,7 +4,7 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
 <title>Birds Idiomas | Inglês online e ao vivo. Fluência para voar.</title>
-<meta name="description" content="Aulas de inglês online e ao vivo com o Método VOAR: ver, ouvir, associar e reproduzir, do jeito que você aprendeu português. Formatos VIP, G2, G3, G5 e in company. Agende sua aula experimental.">
+<meta name="description" content="Aulas de inglês online e ao vivo com o Método VOAR: ver, ouvir, associar e reproduzir, do jeito que você aprendeu português. Formatos VIP, T2, T3, T5 e in company. Agende sua aula experimental.">
 <meta name="theme-color" content="#FAF8F4">
 <link rel="icon" href="favicon.svg" type="image/svg+xml">
 <link rel="apple-touch-icon" href="apple-touch-icon.png">
@@ -652,7 +652,7 @@ blockquote{box-shadow:0 0 0 1px var(--line),inset 5px 0 0 var(--coral)}
       <div class="faq">
         <details><summary>Preciso saber inglês para começar?</summary><p>Não. A aula experimental mostra o seu momento e o seu objetivo, e o caminho é montado a partir daí, seja você iniciante ou esteja retomando o idioma.</p></details>
         <details><summary>As aulas são online?</summary><p>Sim. Todas as aulas são online e ao vivo, com professor, e você participa de onde estiver.</p></details>
-        <details><summary>Qual formato escolher: VIP, G2, G3, G5 ou in company?</summary><p>O VIP é individual e o mais personalizado. G2, G3 e G5 são grupos pequenos, com 2, 3 e até 5 alunos. O in company é para turmas da sua empresa. Na aula experimental, a gente ajuda você a escolher.</p></details>
+        <details><summary>Qual formato escolher: VIP, T2, T3, T5 ou in company?</summary><p>O VIP é individual e o mais personalizado. T2, T3 e T5 são turmas pequenas: o T2 tem 2 alunos, o T3 de 3 a 4 e o T5 de 5 a 8. O in company é para turmas da sua empresa. Na aula experimental, a gente ajuda você a escolher.</p></details>
         <details><summary>Como funciona a garantia de fluência?</summary><p>Válida apenas para o plano VIP. Quem frequenta pelo menos 90% das aulas e faz pelo menos 90% das atividades conta com a garantia de fluência em 1 ano.</p></details>
         <details><summary>O que é PNL?</summary><p>PNL significa Programação Neurolinguística: um conjunto de técnicas que estuda como pensamos, nos comunicamos e aprendemos. Na Birds, usamos principalmente a modelagem, que é aprender com o jeito de quem já domina a habilidade.</p></details>
         <details><summary>A Birds atende crianças?</summary><p>Sim. Para as crianças, a aula online é indicada conforme a idade e a maturidade, sempre depois de uma conversa com a família. Também atendemos jovens, adultos, terceira idade e crianças atípicas.</p></details>
@@ -778,9 +778,9 @@ blockquote{box-shadow:0 0 0 1px var(--line),inset 5px 0 0 var(--coral)}
             <select id="fi" name="interesse">
               <option>Aula experimental</option>
               <option>VIP (individual)</option>
-              <option>G2 (dupla)</option>
-              <option>G3 (trio)</option>
-              <option>G5 (até 5 alunos)</option>
+              <option>T2 (dupla)</option>
+              <option>T3 (3 a 4 alunos)</option>
+              <option>T5 (5 a 8 alunos)</option>
               <option>In company (empresas)</option>
               <option>Tirar uma dúvida</option>
             </select>
@@ -865,33 +865,33 @@ const esc=v=>String(v).replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;'
 /* Perfis de aluno: imagem, texto e formato sugerido */
 const AUD=[
   {id:'executivos',nome:'Executivos e profissionais',img:'executivos',alt:'Executiva conduzindo uma reunião com colegas',
-   txt:['Inglês para reuniões, apresentações, negociações e viagens a trabalho.','As aulas partem das situações que você vive no dia a dia, com o vocabulário da sua área.'],sug:'VIP ou G2',int:'VIP (individual)'},
+   txt:['Inglês para reuniões, apresentações, negociações e viagens a trabalho.','As aulas partem das situações que você vive no dia a dia, com o vocabulário da sua área.'],sug:'VIP ou T2',int:'VIP (individual)'},
   {id:'empresas',nome:'Empresas (in company)',img:'incompany',alt:'Professora dando aula para uma equipe numa sala de reunião',
    txt:['Turmas para a sua equipe, com o inglês que ela usa no trabalho.','O conteúdo é montado a partir das necessidades da empresa, com aulas online e ao vivo.'],sug:'In company',int:'In company (empresas)'},
   {id:'jovens',nome:'Jovens',img:'jovens',alt:'Três jovens conversando e rindo num café',
-   txt:['Para estudar, viajar, jogar e trabalhar falando de verdade.','Aulas dinâmicas, com conversa desde o começo e conteúdo ligado ao que interessa a eles.'],sug:'G2, G3 ou G5',int:'G3 (trio)'},
+   txt:['Para estudar, viajar, jogar e trabalhar falando de verdade.','Aulas dinâmicas, com conversa desde o começo e conteúdo ligado ao que interessa a eles.'],sug:'T2, T3 ou T5',int:'T3 (3 a 4 alunos)'},
   {id:'criancas',nome:'Crianças',img:'criancas',alt:'Professora e menina aprendendo com cartões coloridos',
    txt:['Aprender brincando, com curiosidade e leveza, do jeito que a criança já aprende a falar.','A aula online é indicada conforme a idade e a maturidade de cada criança, sempre depois de uma conversa com a família.'],sug:'VIP',int:'VIP (individual)',para:'Para meu filho ou filha'},
   {id:'terceira-idade',nome:'Terceira idade',img:'terceira-idade',alt:'Aluna de cabelos grisalhos falando durante a aula',
-   txt:['Ritmo confortável, sem pressa e sem pressão.','Para viajar, conversar com a família de fora ou simplesmente realizar o desejo de falar inglês.'],sug:'VIP ou G2',int:'VIP (individual)'}
+   txt:['Ritmo confortável, sem pressa e sem pressão.','Para viajar, conversar com a família de fora ou simplesmente realizar o desejo de falar inglês.'],sug:'VIP ou T2',int:'VIP (individual)'}
 ];
 const PLANS=[
   {c:'VIP',k:'Individual',p:'Aulas só para você, no seu ritmo e com foco total no seu objetivo.',l:['Atenção total do professor','Conteúdo montado para você','O formato mais personalizado'],int:'VIP (individual)'},
-  {c:'G2',k:'Em dupla',p:'Para aprender com alguém: colega, amigo, cônjuge ou filho.',l:['Muita conversa a dois','Atenção de perto','Motivação em dobro'],int:'G2 (dupla)'},
-  {c:'G3',k:'Em trio',p:'Um grupo pequeno, com espaço para todo mundo falar.',l:['Dinâmica de grupo','Acompanhamento de perto','Troca entre colegas'],int:'G3 (trio)'},
-  {c:'G5',k:'Até 5 alunos',p:'Turma reduzida, com a energia de um grupo e atenção do professor.',l:['Mais interação','Prática em conversas','Grupo pequeno de verdade'],int:'G5 (até 5 alunos)'},
+  {c:'T2',k:'Em dupla',p:'Para aprender com alguém: colega, amigo, cônjuge ou filho.',l:['Muita conversa a dois','Atenção de perto','Motivação em dobro'],int:'T2 (dupla)'},
+  {c:'T3',k:'De 3 a 4 alunos',p:'Um grupo pequeno, com espaço para todo mundo falar.',l:['Dinâmica de grupo','Acompanhamento de perto','Troca entre colegas'],int:'T3 (3 a 4 alunos)'},
+  {c:'T5',k:'De 5 a 8 alunos',p:'Turma reduzida, com a energia de um grupo e atenção do professor.',l:['Mais interação','Prática em conversas','Grupo pequeno de verdade'],int:'T5 (5 a 8 alunos)'},
   {c:'In company',k:'Para empresas',p:'Turmas para a sua equipe, com o inglês que ela usa no trabalho.',l:['Conteúdo da sua área','Turmas da própria empresa','Online e ao vivo'],int:'In company (empresas)',co:true}
 ];
 /* Depoimentos reais dos alunos, com autorização */
 const Q=[
   ['Antes, ficava inseguro ao falar inglês no trabalho. Hoje consigo participar das reuniões com muito mais confiança.','Marcelo','Engenheiro civil','VIP'],
-  ['O método com imagens facilita muito o aprendizado. Consigo lembrar das palavras sem precisar ficar decorando.','Beatriz','Universitária','G3'],
+  ['O método com imagens facilita muito o aprendizado. Consigo lembrar das palavras sem precisar ficar decorando.','Beatriz','Universitária','T3'],
   ['Sempre achei que aprender inglês seria difícil. As aulas respeitam meu ritmo e tornam o aprendizado muito mais leve.','Helena','Psicóloga','VIP'],
   ['Meu filho espera ansiosamente pelas aulas e já começou a usar palavras em inglês espontaneamente em casa.','Patrícia','Mãe de aluno','VIP'],
   ['As aulas ajudaram nossa equipe a se comunicar com mais segurança com clientes internacionais.','André','Empresário','In company'],
-  ['Comecei a estudar com meu marido. Hoje nos sentimos muito mais preparados para viajar ao exterior.','Camila','Arquiteta','G2'],
+  ['Comecei a estudar com meu marido. Hoje nos sentimos muito mais preparados para viajar ao exterior.','Camila','Arquiteta','T2'],
   ['Mesmo com uma rotina corrida, consegui encaixar as aulas e perceber minha evolução no inglês.','Rafael','Médico','VIP'],
-  ['Já tinha tentado aprender inglês outras vezes, mas nunca conseguia manter a motivação. Dessa vez, aprender se tornou prazeroso.','Mariana','Analista financeira','G3'],
+  ['Já tinha tentado aprender inglês outras vezes, mas nunca conseguia manter a motivação. Dessa vez, aprender se tornou prazeroso.','Mariana','Analista financeira','T3'],
   ['Entendia bastante inglês, mas travava na hora de falar. As aulas me ajudaram a desenvolver mais confiança na conversação.','Gustavo','Desenvolvedor de software','VIP']
 ];
 
