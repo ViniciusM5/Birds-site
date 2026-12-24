@@ -1,0 +1,666 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Método VOAR | Aula experimental de inglês | Birds Idiomas</title>
+<meta name="description" content="Você não aprendeu português decorando regras. Aprenda inglês do mesmo jeito: vendo, ouvindo, sentindo e repetindo, com aulas online e ao vivo. Agende sua aula experimental.">
+<meta name="theme-color" content="#FAF8F4">
+<link rel="icon" href="/favicon.svg" type="image/svg+xml">
+<link rel="apple-touch-icon" href="/apple-touch-icon.png">
+<link rel="canonical" href="https://birdsidiomas.com.br/aula-experimental/">
+<meta property="og:type" content="website">
+<meta property="og:title" content="Você não aprendeu português decorando regras.">
+<meta property="og:description" content="Aprenda inglês do jeito que você aprendeu português, com o Método VOAR da Birds Idiomas. Agende sua aula experimental.">
+<meta property="og:image" content="https://birdsidiomas.com.br/og-image.jpg">
+<meta property="og:url" content="https://birdsidiomas.com.br/aula-experimental/">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,500;0,600;0,700;1,500&family=Montserrat:wght@400;500;600&display=swap" rel="stylesheet">
+<style>
+/*
+  Birds Idiomas, de acordo com o manual de marca v1.0
+  COR    coral só em contornos e molduras (traços, bordas de cartões, molduras de fotos), nunca de fundo
+         off-white é o chão (cerca de 55%), petróleo no texto e nos botões, petróleo escuro só em faixas
+         de destaque e no rodapé, dourado só em detalhes (cerca de 5%)
+  TIPO   Cormorant Garamond nos títulos e na marca, Montserrat no texto e nos botões (mínimo 14 px)
+  FORMA  abas fixas no topo, um assunto por aba, como no site da VM. O pássaro é o momento forte da entrada.
+*/
+:root{
+  --off:#FAF8F4;--pet:#1F3F46;--dk:#16323A;--gold:#C9A24F;--gold2:#A9884A;--champ:#D4B97F;--champl:#F3E6C3;
+  --mist:#A3B5B9;--pets:#4A7480;--muted:#556A6F;--line:rgba(31,63,70,.14);--card:#fff;--sand:#F4F0E8;--coral:#E9805F;--coral-l:#FCEBE3;
+  --serif:"Cormorant Garamond",Garamond,"Times New Roman",serif;--sans:"Montserrat",system-ui,-apple-system,"Segoe UI",sans-serif;
+  --pad:max(5vw,18px);
+}
+*{box-sizing:border-box;margin:0;padding:0}
+html{scroll-padding-top:140px;-webkit-text-size-adjust:100%}
+body{background:var(--off);color:var(--pet);font:400 16px/1.65 var(--sans);-webkit-font-smoothing:antialiased}
+img,svg{display:block;max-width:100%}
+img{height:auto}
+a{color:inherit}
+h1,h2,h3{font-family:var(--serif);font-weight:600;line-height:1.08;letter-spacing:-.005em;text-wrap:balance}
+h1{font-size:clamp(44px,6.2vw,80px)}
+h2{font-size:clamp(32px,4vw,48px)}
+h3{font-size:26px;line-height:1.15}
+p{text-wrap:pretty}
+.sr{position:absolute;width:1px;height:1px;overflow:hidden;clip:rect(0 0 0 0);white-space:nowrap}
+:focus-visible{outline:3px solid var(--gold2);outline-offset:3px;border-radius:6px}
+.wrap{max-width:1200px;margin:0 auto}
+.band{padding:clamp(56px,8vw,104px) var(--pad)}
+.band.sand{background:var(--sand)}
+.lead{font-size:18px;color:var(--muted);max-width:36em}
+.muted{color:var(--muted)}
+.shead{display:flex;flex-wrap:wrap;align-items:end;justify-content:space-between;gap:12px 32px;margin-bottom:40px}
+.shead p{max-width:34em}
+.more{font-weight:600;text-decoration:none;border-bottom:1.5px solid var(--gold);padding-bottom:2px;white-space:nowrap}
+.more:hover{color:var(--gold2)}
+
+/* botões */
+.btn{display:inline-flex;align-items:center;justify-content:center;gap:10px;min-height:50px;padding:0 26px;border-radius:999px;border:0;background:var(--gold);color:var(--dk);font:600 15px/1.2 var(--sans);letter-spacing:.01em;text-decoration:none;cursor:pointer;transition:background .2s,box-shadow .2s,color .2s}
+.btn:hover{background:var(--champ)}
+.btn.line{background:transparent;color:var(--pet);box-shadow:inset 0 0 0 1.5px var(--pet)}
+.btn.line:hover{background:var(--pet);color:var(--off)}
+.btn.gold{background:var(--gold);color:var(--dk)}
+.btn.gold:hover{background:var(--champ)}
+.btn svg{width:20px;height:20px;flex:none}
+/* aula experimental: dourado em destaque */
+.btn[data-int="Aula experimental"]{font-weight:700;box-shadow:0 10px 24px -10px rgba(169,136,74,.75),inset 0 0 0 1px rgba(169,136,74,.35);transition:background .2s,box-shadow .2s,transform .2s}
+.btn[data-int="Aula experimental"]:hover{transform:translateY(-2px);box-shadow:0 14px 28px -10px rgba(169,136,74,.85)}
+@media (prefers-reduced-motion:reduce){.btn[data-int="Aula experimental"]:hover{transform:none}}
+.actions{display:flex;flex-wrap:wrap;gap:12px}
+
+/* topo e abas */
+.top{position:sticky;top:0;z-index:30;background:color-mix(in srgb,var(--off) 94%,transparent);backdrop-filter:blur(10px);-webkit-backdrop-filter:blur(10px);border-bottom:1px solid var(--line)}
+.bar{display:flex;align-items:center;gap:24px;max-width:calc(1200px + 10vw);margin:0 auto;padding:0 var(--pad)}
+.logo{display:flex;align-items:center;gap:12px;text-decoration:none;flex:none;padding:12px 0}
+.logo svg{width:50px;height:auto}
+.wm{display:block;line-height:1}
+.wm b{display:block;font:700 25px/1 var(--serif);letter-spacing:.17em;color:var(--pet)}
+.wm i{display:block;font:600 10.5px/1 var(--serif);font-style:normal;letter-spacing:.55em;color:var(--gold2);margin-top:5px;padding-left:2px}
+.tabs{display:flex;gap:2px;margin-left:auto;overflow-x:auto;scrollbar-width:none}
+.tabs::-webkit-scrollbar{display:none}
+.tab{flex:none;display:flex;align-items:center;min-height:78px;padding:0 12px;font-size:15px;font-weight:500;color:var(--muted);text-decoration:none;box-shadow:inset 0 -3px 0 transparent;transition:color .2s,box-shadow .2s}
+.tab:hover{color:var(--pet)}
+.tab[aria-current=page]{color:var(--pet);font-weight:600;box-shadow:inset 0 -3px 0 var(--gold)}
+.top .btn{min-height:44px;padding:0 20px;font-size:14px;flex:none}
+
+.view{display:none}
+.view.on{display:block;animation:in .35s ease-out}
+@keyframes in{from{opacity:0;transform:translateY(6px)}}
+
+/* entrada */
+.hero{padding:clamp(40px,6vw,88px) var(--pad) clamp(48px,6vw,88px);overflow:hidden}
+.hero .wrap{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1.05fr);gap:clamp(24px,4vw,56px);align-items:center}
+.hero h1{font-size:clamp(52px,7.4vw,96px);font-weight:600;letter-spacing:-.01em;color:var(--pet)}
+.hero .lead{margin-top:22px;font-size:clamp(17px,1.6vw,19px)}
+.hero .actions{margin-top:34px}
+.facts{display:flex;flex-wrap:wrap;gap:14px 0;margin-top:44px;list-style:none}
+.facts li{padding:0 22px;border-left:1px solid var(--line);font-size:14px;color:var(--muted);line-height:1.35}
+.facts li:first-child{padding-left:0;border-left:0}
+.facts strong{display:block;font:600 24px/1.1 var(--serif);color:var(--pet);margin-bottom:2px}
+.flight{position:relative;margin-right:calc(var(--pad) * -.6)}
+.flight svg{width:100%;height:auto;overflow:visible}
+.flight .map{fill:none;stroke:var(--mist);stroke-width:1.05;stroke-linejoin:round}
+.flight .ink{fill:var(--pet)}
+.flight .chest{fill:var(--champ)}
+.view.on .flight .birdg{animation:rise 1.25s cubic-bezier(.2,.75,.25,1) both}
+.view.on .flight .map{animation:fade 1.8s .25s ease-out both}
+@keyframes rise{from{opacity:0;transform:translate(-7%,9%) rotate(-3deg) scale(.94)}}
+@keyframes fade{from{opacity:0}}
+.flight .birdg{transform-box:fill-box;transform-origin:30% 80%}
+
+/* método em três ideias */
+.trio{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:clamp(24px,3vw,44px)}
+.idea{padding-top:26px;border-top:1px solid var(--line)}
+.idea svg{width:40px;height:40px;color:var(--pet);margin-bottom:18px}
+.idea svg .g{color:var(--gold)}
+.idea h3{margin-bottom:10px}
+.idea p{color:var(--muted)}
+.trio.four{grid-template-columns:repeat(4,minmax(0,1fr))}
+.idea h3 b{color:var(--gold2);font-weight:700}
+
+/* públicos */
+.auds{display:grid;grid-template-columns:repeat(6,minmax(0,1fr));gap:14px}
+.aud{position:relative;display:flex;flex-direction:column;text-decoration:none;border-radius:16px;overflow:hidden;background:var(--card);box-shadow:0 0 0 1px var(--line)}
+.aud img{width:100%;aspect-ratio:1;object-fit:cover;transition:transform .5s ease}
+.aud span{display:flex;align-items:center;justify-content:space-between;gap:8px;flex:1;padding:12px 14px;font-weight:600;font-size:14px;line-height:1.3}
+.aud span::after{content:"";width:8px;height:8px;border-top:2px solid var(--gold2);border-right:2px solid var(--gold2);transform:rotate(45deg);flex:none}
+.aud:hover img{transform:scale(1.04)}
+.aud.cta{display:flex;flex-direction:column;justify-content:center;gap:10px;padding:18px;background:var(--pet);color:var(--off);box-shadow:none}
+.aud.cta strong{font:600 21px/1.15 var(--serif)}
+.aud.cta em{font-style:normal;font-size:13px;line-height:1.4;color:var(--champl)}
+
+/* formatos */
+.plans{display:grid;grid-template-columns:repeat(5,minmax(0,1fr));gap:16px}
+.plan{display:flex;flex-direction:column;gap:12px;padding:26px 22px 22px;border-radius:18px;background:var(--card);box-shadow:0 0 0 1px var(--line)}
+.plan .code{font:700 40px/1 var(--serif);color:var(--pet)}
+.plan .kind{font-size:13px;font-weight:600;color:var(--gold2);letter-spacing:.02em}
+.plan p{font-size:15px;color:var(--muted)}
+.plan ul{list-style:none;display:grid;gap:7px;font-size:14px;margin-top:2px}
+.plan li{position:relative;padding-left:18px}
+.plan li::before{content:"";position:absolute;left:0;top:.62em;width:8px;height:1.5px;background:var(--gold)}
+.plan .btn{margin-top:auto;min-height:44px;font-size:14px;padding:0 16px}
+.plan.co{background:var(--pet);color:var(--off);box-shadow:none}
+.plan.co .code{color:var(--off);font-size:34px}
+.plan.co .kind{color:var(--champ)}
+.plan.co p,.plan.co li{color:#d5e0e2}
+.plan.co .btn{background:var(--gold);color:var(--dk)}
+.plan.co .btn:hover{background:var(--champ)}
+.note{font-size:14px;color:var(--muted);margin-top:18px}
+.mini{display:grid;grid-template-columns:repeat(5,minmax(0,1fr));gap:0;border-top:1px solid var(--line);border-bottom:1px solid var(--line)}
+.mini a{display:block;padding:22px 18px;text-decoration:none;border-left:1px solid var(--line)}
+.mini a:first-child{border-left:0;padding-left:0}
+.mini b{display:block;font:700 30px/1 var(--serif)}
+.mini span{display:block;font-size:14px;color:var(--muted);margin-top:6px}
+.mini a:hover b{color:var(--gold2)}
+
+/* faixas escuras */
+.dark{background:var(--dk);color:var(--off);position:relative;overflow:hidden}
+.dark .lead,.dark .muted{color:#c3d1d4}
+.dark :focus-visible{outline-color:var(--gold)}
+.dark .more{border-color:var(--gold)}
+.dark .more:hover{color:var(--champ)}
+.dark .btn.line{color:var(--off);box-shadow:inset 0 0 0 1.5px rgba(250,248,244,.5)}
+.dark .btn.line:hover{background:var(--off);color:var(--dk)}
+.mapbg{position:absolute;right:-6%;top:50%;width:min(760px,80vw);transform:translateY(-50%);opacity:.55;pointer-events:none}
+.mapbg .map{fill:none;stroke:var(--pets);stroke-width:1}
+.dark .wrap{position:relative}
+.guar .wrap{display:grid;grid-template-columns:minmax(0,1.2fr) minmax(0,1fr);gap:40px;align-items:center}
+.guar h2{color:var(--off)}
+.guar h2 em{font-style:italic;color:var(--gold)}
+.guar ul{list-style:none;display:grid;gap:14px}
+.guar li{display:flex;gap:14px;align-items:baseline;font-size:16px;color:#dbe5e7}
+.guar li::before{content:"";flex:none;width:9px;height:9px;border-radius:50%;background:var(--gold);transform:translateY(-1px)}
+
+/* depoimentos */
+.quotes{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:18px}
+blockquote{display:flex;flex-direction:column;gap:20px;padding:28px 26px;border-radius:18px;background:var(--card);box-shadow:0 0 0 1px var(--line)}
+blockquote p{font:500 22px/1.35 var(--serif);color:var(--pet)}
+blockquote p::before{content:"“";display:block;font:700 54px/.6 var(--serif);color:var(--gold);margin-bottom:10px}
+.who{margin-top:auto;font-size:14px;color:var(--muted)}
+.who strong{display:block;color:var(--pet);font-weight:600}
+.tag{display:inline-block;margin-top:8px;padding:2px 10px;border-radius:999px;background:var(--sand);font-size:12.5px;font-weight:600;color:var(--pet)}
+.exnote{display:inline-flex;align-items:center;gap:8px;padding:6px 14px;border-radius:999px;background:var(--champl);color:var(--dk);font-size:13.5px;font-weight:500}
+
+/* chamada final */
+.final{text-align:center;background:var(--pet)}
+.final .wrap{max-width:760px}
+.final h2{color:var(--off)}
+.final .lead{margin:16px auto 0}
+.final .actions{justify-content:center;margin-top:32px}
+
+/* cabeçalho das páginas internas */
+.phead{position:relative;overflow:hidden;padding:clamp(44px,6vw,80px) var(--pad) clamp(36px,5vw,64px);border-bottom:1px solid var(--line)}
+.phead .mapbg{opacity:.7;right:-4%}
+.phead .mapbg .map{stroke:var(--mist)}
+.phead .wrap{position:relative}
+.vbox{margin-top:28px;max-width:960px;border-radius:18px;overflow:hidden;background:#16323A;box-shadow:0 18px 50px rgba(22,50,58,.18)}
+.vbox video{display:block;width:100%;height:auto;aspect-ratio:16/9;background:#16323A}
+.phead h1{font-size:clamp(44px,5.6vw,72px)}
+.phead p{margin-top:16px;font-size:18px;color:var(--muted);max-width:38em}
+
+/* método */
+.split{display:grid;grid-template-columns:minmax(0,1.1fr) minmax(0,.9fr);gap:clamp(28px,5vw,72px);align-items:center}
+.split.rev{grid-template-columns:minmax(0,.9fr) minmax(0,1.1fr)}
+.split .ph{border-radius:22px;overflow:hidden;box-shadow:0 0 0 1px var(--line)}
+.split .ph img{width:100%;height:100%;object-fit:cover;aspect-ratio:4/5}
+.prose p{font-size:17.5px;margin-top:16px;max-width:34em}
+.prose p:first-of-type{margin-top:20px}
+.prose .big{font:500 clamp(24px,2.4vw,30px)/1.3 var(--serif);color:var(--pet)}
+.steps{list-style:none;display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:18px;counter-reset:s}
+.steps li{counter-increment:s;padding:26px 22px;border-radius:18px;background:var(--card);box-shadow:0 0 0 1px var(--line)}
+.steps li::before{content:counter(s);display:grid;place-items:center;width:40px;height:40px;border-radius:50%;background:var(--pet);color:var(--off);font:700 20px/1 var(--serif);margin-bottom:18px}
+.steps h3{margin-bottom:8px}
+.steps p{font-size:15px;color:var(--muted)}
+.steps.voar li::before{content:attr(data-l)}
+.vs{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);border-radius:22px;overflow:hidden;box-shadow:0 0 0 1px var(--line)}
+.vs div{padding:30px clamp(22px,3vw,40px)}
+.vs .old{background:var(--card)}
+.vs .new{background:var(--pet);color:var(--off)}
+.vs h3{margin-bottom:18px}
+.vs .new h3{color:var(--off)}
+.vs ul{list-style:none;display:grid;gap:14px}
+.vs li{display:flex;gap:12px;align-items:baseline}
+.vs .old li{color:var(--muted)}
+.vs .old li::before{content:"";flex:none;width:10px;height:1.5px;background:var(--mist);transform:translateY(-4px)}
+.vs .new li::before{content:"";flex:none;width:10px;height:10px;border-radius:50%;background:var(--gold);transform:translateY(0)}
+
+/* para quem: todos os perfis juntos, com as fotos */
+.pqgrid{display:grid;grid-template-columns:1fr;gap:18px;max-width:980px}
+.pq{display:grid;grid-template-columns:230px minmax(0,1fr);border-radius:18px;overflow:hidden;background:var(--card);box-shadow:0 0 0 1px var(--line);scroll-margin-top:150px}
+.pq img{width:100%;height:100%;min-height:230px;object-fit:cover;border-right:3px solid var(--coral)}
+.pqb{display:flex;flex-direction:column;gap:10px;padding:24px 28px}
+.pq h2{font-size:28px}
+.pq p{font-size:15.5px;color:var(--muted)}
+.sug{display:flex;align-items:baseline;gap:8px;margin-top:auto;padding:12px 14px;border-radius:12px;background:var(--sand);font-size:14.5px;color:var(--pet)}
+.pq .sug{margin-top:4px;align-self:flex-start;color:var(--pet)}
+.sug b{font-weight:600}
+.pq .btn{align-self:flex-start;margin-top:6px}
+.pq.cta{grid-template-columns:1fr;background:var(--pet);color:var(--off);box-shadow:inset 0 -5px 0 var(--coral)}
+.pq.cta .pqb{justify-content:center;flex:none;padding:32px 28px}
+.pq.cta h2{color:var(--off)}
+.pq.cta p{color:#d5e0e2;font-size:16px}
+
+/* sobre */
+.facts.lg{margin-top:36px}
+.facts.lg strong{font-size:34px}
+.ess{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:18px}
+.ess div{padding:28px 26px;border-radius:18px;background:var(--card);box-shadow:0 0 0 1px var(--line)}
+.ess h3{margin-bottom:10px}
+.ess p{color:var(--muted);font-size:15.5px}
+.vals{list-style:none;display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:0 40px}
+.vals li{padding:22px 0;border-top:1px solid var(--line)}
+.vals b{display:block;font:600 24px/1.2 var(--serif);margin-bottom:6px}
+.vals span{color:var(--muted);font-size:15.5px}
+.why{display:grid;grid-template-columns:minmax(0,.8fr) minmax(0,1.2fr);gap:40px;align-items:center}
+.why svg{width:100%;max-width:340px}
+.why .ink{fill:var(--gold)}
+.why .chest{fill:var(--champl)}
+.why p{font:500 clamp(22px,2.2vw,28px)/1.4 var(--serif);color:var(--off)}
+
+/* contato */
+.cgrid{display:grid;grid-template-columns:minmax(0,1.25fr) minmax(0,.75fr);gap:clamp(24px,4vw,56px);align-items:start}
+form{display:grid;gap:18px;padding:clamp(22px,3vw,36px);border-radius:22px;background:var(--card);box-shadow:0 0 0 1px var(--line)}
+.row2{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:18px}
+label{display:grid;gap:7px;font-size:14px;font-weight:600}
+input,select,textarea{width:100%;min-height:50px;padding:12px 14px;border:1.5px solid var(--line);border-radius:12px;background:var(--off);color:var(--pet);font:400 16px/1.4 var(--sans)}
+textarea{min-height:110px;resize:vertical}
+input:focus,select:focus,textarea:focus{outline:none;border-color:var(--pet);box-shadow:0 0 0 3px rgba(201,162,79,.35)}
+.req{color:var(--gold2)}
+.ok{display:none;padding:16px 18px;border-radius:14px;background:var(--sand);font-size:15px}
+.ok.show{display:block}
+.ok a{font-weight:600}
+.side{display:grid;gap:16px}
+.side .box{padding:24px;border-radius:18px;background:var(--card);box-shadow:0 0 0 1px var(--line)}
+.side .box.pet{background:var(--pet);color:var(--off);box-shadow:none}
+.side h3{font-size:24px;margin-bottom:8px}
+.side p{font-size:15px;color:var(--muted)}
+.side .pet p{color:#d5e0e2}
+.side .btn{margin-top:16px;width:100%}
+.faq{display:grid;gap:10px;max-width:860px}
+details{border-radius:14px;background:var(--card);box-shadow:0 0 0 1px var(--line)}
+summary{display:flex;justify-content:space-between;align-items:center;gap:16px;padding:18px 22px;font-weight:600;cursor:pointer;list-style:none}
+summary::-webkit-details-marker{display:none}
+summary::after{content:"";width:9px;height:9px;border-right:2px solid var(--gold2);border-bottom:2px solid var(--gold2);transform:rotate(45deg);transition:transform .2s;flex:none}
+details[open] summary::after{transform:rotate(-135deg)}
+details p{padding:0 22px 20px;color:var(--muted)}
+
+/* rodapé */
+.foot{background:var(--dk);color:#c3d1d4;padding:64px var(--pad) calc(32px + env(safe-area-inset-bottom,0px))}
+.foot .wrap{display:grid;grid-template-columns:minmax(0,1.3fr) repeat(3,minmax(0,1fr));gap:32px}
+.foot .logo svg .ink{fill:var(--gold)}
+.foot .logo svg .chest{fill:var(--champl)}
+.foot .wm b{color:var(--gold)}
+.foot .wm i{color:var(--gold)}
+.foot .sig{font:500 italic 22px/1.3 var(--serif);color:var(--off);margin-top:14px}
+.foot h4{font:600 13px/1 var(--sans);color:var(--champ);margin-bottom:16px;letter-spacing:.04em}
+.foot ul{list-style:none;display:grid;gap:10px;font-size:15px}
+.foot a{text-decoration:none}
+.foot a:hover{color:var(--gold)}
+.foot :focus-visible{outline-color:var(--gold)}
+.copy{max-width:1200px;margin:48px auto 0;padding-top:22px;border-top:1px solid rgba(250,248,244,.12);font-size:13.5px;display:flex;flex-wrap:wrap;justify-content:space-between;gap:8px}
+
+/* coral nos detalhes: só contornos e molduras, o fundo continua off-white */
+.shead h2::after,.prose h2::after{content:"";display:block;width:56px;height:3px;border-radius:2px;background:var(--coral);margin-top:16px}
+.idea{border-top:2px solid var(--coral)}
+.facts li{border-left-color:var(--coral)}
+.aud span{border-top:3px solid var(--coral)}
+.aud.cta{box-shadow:inset 0 -5px 0 var(--coral)}
+.plan{box-shadow:0 0 0 1px var(--line),inset 0 5px 0 var(--coral)}
+.plan.co{box-shadow:inset 0 5px 0 var(--coral)}
+blockquote{box-shadow:0 0 0 1px var(--line),inset 5px 0 0 var(--coral)}
+.steps li{box-shadow:0 0 0 1px var(--line),inset 0 5px 0 var(--coral)}
+.steps li::before{background:var(--coral-l);color:var(--pet);box-shadow:inset 0 0 0 2px var(--coral)}
+.ess div{box-shadow:0 0 0 1px var(--line),inset 0 5px 0 var(--coral)}
+.split .ph{position:relative;overflow:visible;box-shadow:none}
+.split .ph img{position:relative;z-index:1;border-radius:22px}
+.split .ph::after{content:"";position:absolute;inset:16px -16px -16px 16px;border:2px solid var(--coral);border-radius:22px}
+.phead{border-bottom:3px solid var(--coral)}
+.foot{box-shadow:inset 0 5px 0 var(--coral)}
+
+/* telas menores */
+@media (max-width:1100px){
+  .plans{grid-template-columns:repeat(3,minmax(0,1fr))}
+  .steps{grid-template-columns:repeat(2,minmax(0,1fr))}
+  .trio.four{grid-template-columns:repeat(2,minmax(0,1fr))}
+  .tab{padding:0 9px;font-size:14.5px}
+}
+@media (max-width:980px){
+  .bar{flex-wrap:wrap;gap:0 16px}
+  .tabs{order:3;width:calc(100% + 2 * var(--pad));margin:0 calc(var(--pad) * -1);padding:0 var(--pad);border-top:1px solid var(--line)}
+  .tab{min-height:52px}
+  .top .btn{margin-left:auto}
+  html{scroll-padding-top:150px}
+  .hero .wrap{grid-template-columns:1fr}
+  .flight{order:-1;max-width:560px;margin:0 auto -8px;width:100%}
+  .auds{grid-template-columns:repeat(3,minmax(0,1fr))}
+  .mini{grid-template-columns:repeat(3,minmax(0,1fr))}
+  .mini a:nth-child(4){border-left:0;padding-left:0}
+  .mini a:nth-child(n+4){border-top:1px solid var(--line)}
+  .guar .wrap,.split,.split.rev,.cgrid,.why{grid-template-columns:1fr}
+  .split .ph img{aspect-ratio:3/2}
+  .split.rev .ph{order:-1}
+  .quotes,.ess{grid-template-columns:1fr}
+  .vals{grid-template-columns:repeat(2,minmax(0,1fr))}
+  .foot .wrap{grid-template-columns:repeat(2,minmax(0,1fr))}
+  .why svg{max-width:220px}
+}
+@media (max-width:640px){
+  body{font-size:16px}
+  .logo svg{width:42px}
+  .wm b{font-size:22px}
+  .wm i{font-size:9.5px}
+  .top .btn{padding:0 16px;font-size:13.5px;min-height:42px}
+  .plans{grid-template-columns:1fr}
+  .auds{grid-template-columns:repeat(2,minmax(0,1fr))}
+  .pq{grid-template-columns:1fr}
+  .pq img{height:auto;min-height:0;aspect-ratio:2/1;border-right:0;border-bottom:3px solid var(--coral)}
+  .steps{grid-template-columns:1fr}
+  .trio,.trio.four{grid-template-columns:1fr;gap:8px}
+  .vs{grid-template-columns:1fr}
+  .row2{grid-template-columns:1fr}
+  .vals{grid-template-columns:1fr}
+  .mini{grid-template-columns:repeat(2,minmax(0,1fr))}
+  .mini a,.mini a:first-child{padding:18px 16px;border-left:1px solid var(--line)}
+  .mini a:nth-child(even){border-left:1px solid var(--line);padding-left:16px}
+  .mini a:nth-child(odd){border-left:0;padding-left:0}
+  .mini a:nth-child(n+3){border-top:1px solid var(--line)}
+  .facts li{padding:0 14px}
+  .facts strong{font-size:21px}
+  .foot .wrap{grid-template-columns:1fr}
+  .hero .actions .btn{flex:1 1 100%}
+  .phead .mapbg{opacity:.28;width:130vw;right:-40%}
+  .split .ph::after{inset:10px -10px -10px 10px}
+}
+@media (max-width:380px){.top .btn{display:none}}
+@media (prefers-reduced-motion:reduce){
+  *,*::before,*::after{animation:none!important;transition:none!important;scroll-behavior:auto!important}
+}
+
+/* ===== landing page da aula experimental ===== */
+.lp-top .bar{min-height:76px}
+.lp-top .btn{margin-left:auto}
+.eyebrow{font-size:13px;font-weight:600;letter-spacing:.14em;text-transform:uppercase;color:var(--gold2);margin-bottom:18px}
+.eyebrow.gold{color:var(--champ)}
+.lp-hero h1{font-size:clamp(42px,5.3vw,72px);line-height:1.04}
+.lp-hero .lead strong{color:var(--pet);font-weight:600}
+.lp-hero .vbox{margin-top:0}
+.micro{margin-top:12px;font-size:14px;color:var(--muted)}
+.lp-hero .facts{margin-top:34px}
+.vcap{margin-top:12px;font-size:14px;color:var(--muted);text-align:center}
+.lp-pain h2{color:var(--off);max-width:15em}
+.pain-cols{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:20px 48px;margin-top:28px;max-width:1000px}
+.pain-cols p{font-size:17.5px;color:#d5e0e2}
+.pain-cols .cost{grid-column:1/-1;max-width:44em;color:var(--off)}
+.punch{margin-top:36px;font:600 italic clamp(28px,3.2vw,42px)/1.2 var(--serif);color:var(--gold)}
+.lp-say{background:var(--pet);text-align:center;box-shadow:inset 0 5px 0 var(--coral)}
+.lp-say p{font:500 clamp(28px,3.6vw,48px)/1.38 var(--serif);color:var(--off);text-wrap:balance}
+.lp-say em{font-style:italic;color:var(--gold)}
+.steps.three{grid-template-columns:repeat(3,minmax(0,1fr))}
+.after{margin-top:32px;font:500 clamp(22px,2.3vw,30px)/1.35 var(--serif);color:var(--pet)}
+.fit{margin-top:4px}
+.fit .new{order:-1}
+.lp-foot .wrap{grid-template-columns:minmax(0,1.3fr) minmax(0,1fr)}
+.stick{display:none}
+@media (max-width:980px){
+  .pain-cols,.steps.three{grid-template-columns:1fr}
+  .lp-hero .wrap>div:last-child{max-width:640px}
+  .stick{display:flex;position:fixed;left:12px;right:12px;bottom:calc(12px + env(safe-area-inset-bottom,0px));z-index:40;box-shadow:0 14px 30px -8px rgba(22,50,58,.55);transform:translateY(160%);transition:transform .3s ease}
+  .stick.show{transform:none}
+  .lp-foot{padding-bottom:calc(100px + env(safe-area-inset-bottom,0px))}
+  .lp-foot .wrap{grid-template-columns:1fr}
+}
+@media (max-width:640px){
+  .lp-hero h1{font-size:clamp(38px,10.4vw,48px)}
+  .lp-hero .actions .btn{flex:1 1 100%}
+  .lp-say br{display:none}
+  .lp-say p{font-size:28px}
+  .lp-hero .facts{display:grid;grid-template-columns:repeat(3,auto);justify-content:start;margin-top:28px}
+  .lp-hero .facts li{padding:0 12px;font-size:13px}
+  .lp-hero .facts li:first-child{padding-left:0}
+  .lp-hero .facts strong{font-size:20px}
+}
+@media (max-width:380px){.top.lp-top .btn{display:none}}
+</style>
+</head>
+<body>
+<svg width="0" height="0" style="position:absolute" aria-hidden="true" focusable="false"><defs>
+<path id="bInk" d="M526.37 200.78C518.03 198.56 509.4 197.52 501.41 194.11C474.44 182.62 471.3 172.87 437.85 184.99C424.77 189.73 392.36 219.31 400.47 235.18C402.61 239.36 408.33 241.12 412.2 243.25C378.42 246.52 339.62 220.09 316.89 197.37C275.26 155.77 246.36 116.56 223.09 62.07C216.73 47.18 213.04 30.66 205.2 16.51C197.75 44 209.28 102.44 219.71 128.87C224.8 141.75 234.56 153.84 236.56 167.63C220.95 166.96 216.86 147.88 207.8 137.98C201.06 171.64 233.36 225.62 259.68 245.33C276.69 258.08 296.03 264.71 314.42 274.72C283.06 275.64 264.02 256.76 237.27 247.42C236.6 257.83 239.93 266.67 244.89 275.65C268.03 317.47 305.89 306.46 333.36 321.33C326.04 338.52 311.39 352.16 298.27 364.97C239.71 422.12 182.24 444.88 104.74 466.78C84.69 472.45 48.59 476.17 32 483.98C60.26 488.2 113.34 477.77 142.32 472.19C170.43 466.77 197.49 457.84 225.01 450.16C240.36 445.87 257.5 444.38 276.69 438.54C323.53 424.3 406.61 386.3 439.83 350.52C493.37 292.86 472.13 267.27 502.16 225.72C509.09 216.13 518.37 209.31 526.37 200.78Z"/>
+<path id="bChest" d="M232.64 449.09C235.07 449.6 245.74 446.86 248.94 446.24C263.57 443.45 277.78 439.79 291.83 434.82C325.06 423.08 364.93 404.67 395 386.37C413.88 374.89 433 361.76 446.94 344.35C460.89 326.92 471.98 311.32 478.81 289.76C479.83 286.53 483.42 276.05 483.17 273.22C482.98 271.01 481.39 268.71 479.79 267.26C463.91 252.87 436.27 272.35 424.2 283.57C416.7 290.55 410.34 298.69 403.71 306.46C394.77 316.93 385.8 327.39 376.55 337.59C351.95 364.69 325.15 389.05 294.88 409.69C279.52 420.17 263.73 429.8 247.28 438.47C244.11 440.14 234.61 444.78 232.82 447.47C232.45 448.03 232.6 448.48 232.64 449.09Z"/>
+<path id="bMap" d="m651.5 384.1.6-.4.4.6-.6 1.1-1.1.3-.9-.3.1-.9.8-.7Zm3.8-2-1.3.5-1.2.5v-.8l1-.4.5-.1 1.2-.7zm-624.5-1 .3-.1v1l-.1.1zm392.1-110.8.8 1.5 1.6.4 1.3 1 2.4.4 2.5-.6v-.4l-.5-1.5-.2-2.1-1.4-.7.2-1.4-1.1-.1v-1.7l1.6.5 1.3-.7-1.4-1.2-.7-1.1-1.2.5.2 1.5-.8-1.3-.2-.5.3-.9-.5-.7-2-.7-1.1-1.8-.9-.5-.2-.6 1.6.1-.3-1.4 1.3-.3 1.4.3-.1-2-.6-1.2-1.5.1-1.5-.5-1.6.9-1.4.4-.4 1.2-1.5.3-1.2 2.1 1.8 1.9.1 1.3 2.2 2.4 1 1.1 1.1 1.4.8.1.6.5-1.3.2v1.6l-.2.7-.5.5Zm-320.1-58.7 1.7 1.4 1.4 1.7-1.4 1.1.4.4 1.2-1.2 3.4.2.8 1.7-2.3.7-2.4.2-2 1.8-1 .3h-1.2l-.4-.6-1.2-.6.5-.7-1-.3-1.9.2v-.6l1.1-.7-2.1.4-.4.9-1.7.7zm489.1 7-.8.8-2-.1 2.4 1 2.5 1.4 1.2.5 1 .8.2.5-3.1-.4-2.5 1.3-1 .3-.8 1.2-1 1.2.4.8-3.4-1.3-2.3 1.5-1.3-.7-.6.8-2.2-.3.7 1.3-.1 1.8.8.7 2 .5 2.3 2.7-1.3.1.8 1.6 1.3.8-1.8 1 1.3 2.2-1.9.5 1.1 1.9-.8 1.9-1.6-1.4-2.8-2.8-4.3-4.3-1.5-2.6.2-1.2-.7-.8 1.9-.5.5-2.3.7-1.9 1.1-1.5-1.5-2.6-1.5.2.6 1.5-1.6 2-3.4-2.3-3 .7-.7 3.1 2.2 1.1-2.8.5-2.1.2-1.1-1.4-2.5-.3-1 1-4.7-.4-4.3.6-1.8 3.7-2.3 4.4 2.5.3 1.6 1.2 1.7.4.3-.9 1.8.1 3.6 2.1 1.3 1.7.1 1.9 1.4 2.3 1.3 3.2-.6 2.9.3 1.4-.8 2.3-.9 2.3-.4 1.2-1.5 1.2h-1l-1.5-1-1.4 1.5.1.7-.7-.2-.3.7-.2.7.8 1.5-.7.4-.1.4-.3.6-.9.3-.5.6.3.8-.1.3.8.3 1.3.9 2.5 2.4.9 1.3 1 2.4-.2 1.1-1.4.4-1 .8-1.4.2-.6-1.1-.3-1.5-1.5-2.2 1.1-.3-1.9-1.8-.9-.3-.1.3-.4.2-.2-.4-.5-.2-.6-.3.1-.9.3-.2-.3-.4-.1-1.1-.2-.3-1.1-.2-1-.6-2 .6-.8 1-1.5.5.5-.9-.7-.8.7-1.4-1.3-1.1-1.1.8-1.2 1.4-.5 1.3-1.5.1-.5.9 1.4 1.4 1.5.3.4 1 1.5.6 1.3-1.5 1.7.8h1.1l.7 1.1-2.1.6-.4 1.1-1.2 1-.3 1.4 2.2 1.2 1.3 2 1.7 1.8 1.6 1.6.5 1.5-.9.6.7 1.1 1.2.6.3 1.7v1.6l-.9.2-.6 2.2-.7 2.7-1 2.4-1.9 1.9-2 1.7-1.9.3-.8.9-.7-.7-.8 1-2.2 1.1-1.8.3-.1 2.1-1 .2-.7-1.5.3-.8-2.5-.7-.7.4-2 1.7-1.1 1.9-.1 1.5 1.6 2.1 2.1 2.7 1.7 1.2 1.3 1.7 1.3 3.7.1 3.6-1.3 1.4-1.9 1.3-1.3 1.7-2 1.9-.7-1.3.4-1.4-1.4-1.2-1.5-.3-.8-1-1.1-2.1-1.7-1-1.5.1.1-1.6h-1.5l.1 2.2-.7 3-.4 1.8.2 1.5h1.2l.8 1.9.4 1.7 1.1 1.2 1.1.2.9 1.1.4.2 1.1 1.2.8 1.4.2 1.3-.2 1 .2.7.2 1.2.6.5.7 1.8v.7l-1.3.1-1.6-1.5-2.1-1.6-.3-1-1-1.4-.3-1.6-.7-1.2.1-1.4-.4-.9-.7-.8-.4-1-1-1.1-.9-1-.2 1.2-.4-1.1.1-1.3.3-2-.2-1.5.4-1.5-.7-1.2-.1-2.2-.8-1.1-.9-2.4-.6-2.6-1-1.7-1 1-1.8 1.5-1-.2-1.1-.5.3-2.5-.7-1.9-1.6-2.4.1-.7-1.1-.3-1.5-1.6-.6-1.1-.3-1-.5-1-.9-1.2-1.6-.1.3.8-.4 1.2-.7-.4-.2.3-.6-.2-.7-.2-.1.8h-1.2l-2 .4.3 1.5-.7 1.2-2.3 1.4-1.6 2.4-1.2 1.3-1.5 1.3.1 1-.9.5-1.4.7-.8.1-.4 1.6.6 2.6.2 1.7-.5 1.9.2 3.5-.9.1-.7 1.5.6.7-1.6.6-.5 1.4-.7.6-1.7-1.9-1-2.9-.8-2.1-.7-.9-1.1-2-.6-2.5-.4-1.3-1.9-2.8-1.1-3.9-.8-2.7-.3-2.4-.5-1.9-2.4 1.2-1.2-.3-2.6-2.4.8-.8-.6-.8-2.3-1.7-1.3-.5-.7-1.5-1.5-1.6-3.1.4-2.8.1-2.4.3-3.2-.7-2-.4-1.9-.3-1-2.5-.9-.4-1.3.4-1.5 1-2.2-.7-1.9-1.6-1.7-.6-1.4-1.9-1.5-2.7-.9.3-1.2-.7-.5.8-1-.1.5.9-.1.5.7 1.5.8 1.8.9.5.4.7 1.3.9.1.8v.7l.2.7.6.5.3.7.3.5-.3-1.5.4-1 .4-.3.6.7.2 1.2-.3 1.2.4.8.3-.1.1.5 1.3-.3h1.5l1 .1 1-1.4 1.1-1.3 1-1.2.4-.7.2.1-.1.9-.1.4.4 1.6.9 1.4 1.1.7 1.2.3 1.1.3.9 1.2.5.7.7.3v.4l-.5 1.2-.2.6-.6.7-.5 1.4-.8-.2-.3.5-.2 1.1.3 1.3-.1.3h-.8l-1 .7-.1 1-.4.5-1.1-.1-.6.6.1.8-.8.6-1-.2-1.1.6-.8.2-1.2.5-.3.9v.7l-1.7.9-2.7.9-1.5 1.5-.7.1-.5-.1-1 .8-1.1.4-1.5.1-.4.1-.3.6-.5.1-.2.5h-.9l-.6.2-1.2-.1-.5-1.1v-1.2l-.3-.6-.4-1.5-.5-.8.3-.1-.2-.9.2-.4-.2-.9-.2-.9-.6-.6-.2-.8-.9-.7-1-1.8-.6-1.6-1.3-1.4-.8-.4-1.3-1.9-.3-1.4v-1.2l-1.1-2.3-.9-.8-1-.4-.6-1.2v-.5l-.5-1-.5-.5-.8-1.5-1.2-1.7-1-1.4-.8.1.2-1.2v-.7l.1-.8-.1-.3-.4.8-.2 1.6-.4 1-.3.4-.7-.7-.8-.9-1.4-2.9-.2.2.9 2.1 1.2 2.1 1.5 3.2.7 1.1.6 1.1 1.7 2.3-.3.4.2 1.3 2.1 1.8.3.4.7 2.1-.4.3.4 2.1.8 2.5.7.5 1 .7 1.1 2.4.6 1.9 1 .9 2.5 2 1 1.1 1 1.2.5.7.9.6.5.6v.9l-1 .5.7.5.6.4.4.9.8.8h.9l1.6-.5 1.9-.2 1.5-.7.9-.1.6-.4 1-.1h.5l.8-.3.9-.2.8-.7h.7l.1.6-.1 1.1v1.1l-.3.7-.4 2.2-.8 2.3-1 2.6-1.4 3-1.5 2.3-2 2.7-1.8 1.7-2.6 2-1.6 1.5-1.9 2.5-.4 1.1-.4.5-1.3.8-.4.8-.7.2-.2 1.4-.6.8-.4 1.4-.7.6-.8 2.5v1.2l1.2.7v.6l-.5 1.2.1.6-.2 1 .6 1.3.7 2 .6.4.2.9-.1 2.1.1 1.7v3.2l.2 1-.6 1.5-.7 1.4-1.2 1.3-1.6.7-2 1-2.1 2.2-.7.4-1.3 1.4-.7.5-.2 1.5.7 1.5.3 1.2v.6l.3-.1-.2 2-.4 1 .4.3-.3.9-.8.7-1.4.7-2.1 1.1-.8.8v.8l.5.2-.3 1-.5 1.5-.3 1.7-.5 1-1.3 1-.3.3-.8 1-.5 1.1-1.1 1.4-2.1 2.1-1.2 1.3-1.4.9-1.8.8-.8.1-.3.6-1-.3-.8.4-1.8-.4-1 .2-.7-.1-1.8.8-1.4.3-1.1.8-.7.1-.7-.8h-.5l-.7-.9-.1.3-.2-.6.1-1.2-.5-1.4.6-.3V413l-1-1.9-.8-1.7-1.1-2.7-1.2-1.6-.6-1.5-.3-1.9-.4-1.5-.4-3.2v-2.4l-.2-1.1-.7-.9-.8-1.7-.9-2.4-.3-1.3-1.4-2-.1-1.6-.1-1.2.3-1.8.6-1.9.1-.9.6-1.8.4-.8 1-1.4.6-.9.2-1.5-.1-1.1-.5-.8-.4-1.2-.4-1.2.1-.4.5-.9-.5-1.9-.4-1.4-.8-1.3.1-.4-.2-.6-.5-1.5-1.4-2.2-1.8-2-1.2-1.7-1-2.1v-.7l.4-.6.4-1.5.4-1.5-.3-.3.6-2.3.2-1.6-.7-1.3-.8-.4-.3-.9-.5-.3v-.6l-1.8.8-.6-.1-.7.4h-1.4l-1-1.3-.5-1.5-1.3-1.3h-2.9l-1.4.3-1.4.4-2.8 1.2-.9.7-1.6.6-1.6-.6h-.8l-1.2-.4H335l-2.1.4-1.2.6-1.8.7h-.8l-1.8-1-1.6-1.5-1.5-1.1-1.1-1.4-.5-.1-1.3-.8-.9-1.1-.3-.8-.2-1.5-.7-1.2-.7-.8-.4-.2-.5-.4-.1-.9-.3-.5-.5-.3-.9-.9-.8-.1-.3-.6v-.3l-.6-.4-.1-.4-.2-1.6.2-.9-.7-1.6-.8-.7.8-.4.8-1.4.5-1.1-.2-1.1.5-1 .3-1.9-.1-2-.2-1 .2-1.1-.4-.9-.9-.9.1-.9.1-.9.7-.6.5-1v-.7l.6-1.5 1-1.3.6-.3.5-1.2v-1.1l.7-1.3 1.1-.7 1.2-2.1.9-.8 1.6-.2 1.3-1.4.9-.6 1.4-1.7-.3-2.5.7-1.8.2-1.1 1.1-1.4 1.7-.9 1.3-.8 1.1-2.1.5-1.3h1.3l.9.9 1.6-.2 1.7.5h.7l1.6-1.1 1.8-.4 1.1-.8 1.5-.6 2.8-.4 2.7-.2.9.3 1.5-.8h1.7l.7.5 1.1-.1 1.8-.8 1.2.2-.1 1 1.4-.7.1.4-.7 1v.9l.6.5-.2 1.8-1.1 1 .4 1.1.9.1.4.9.6.4 2 .7.7-.2 1.4.3 2.3.9.8 1.9 1.6.4 2.4.8 1.8 1 .8-.5.7-.9-.4-1.6.4-1 1.2-1 1.1-.2 2.3.4.6.9h.6l.6.4 1.7.2.4.7 2.3-.1 1.6.6 1.7.6.8.3 1.3-.7.6-.5 1.5-.2 1.2.3.5 1 .3-.7 1.4.5 1.3.1.8-.5.4-.7-.1-.1.4-1 .2-1.5.2-.5.4-1.7.7-1.5-.3-1.6.3-.8-.7-1 .5-.7-.9.2-1.5-.5-1 1.2-2.4.2-1.5-1.1-1.8-.1-.3.9-1.1.2-1.7-1.1-1.8.1-1.1-2.1-1.3-1.1.6-1.6-1.1-.9 1.6-2 2.5-.1.5-1.5 3.1.3 1.8-1.4 1.8-.5 2.7-.1 3 1.5 2.4.7 1.8-.3 1.4.2 1.8-1 .1-.9-.6-1.4-1.1-.7-.9-.3-.7-.6-2.2-1.7-2-.7-1.5-1.2 1.1-.3 1-1.7-1-.8 2.2-.8-.1-.4-1.4.3-1.2.1-.9.7-1.5.1-1.2.7.2 1.1v.2l.9.5 1.6-.2-.2.7-1.7.4-2 1.2-.9-.5.2-.9-1.8-.6.2-.4 1.4-.6-.2-.3-.3-.2-2.5-.5-.2-.7-1.4.2-.5 1.1-1 1.5.1.5-.7.4-.5-.2-.2 2.5-.7.8-.5 1.4.7 1.2.2.8 1.5.6-.2.5-1.9.1-.6.7-1.3 1.1-.6-1v-.4l-1-.1-.9-.2-1.9.6 1.2 1.1-.7.3h-.9l-1-1-.3.4.5 1.3.9.9-.6.5 1 .9.8.6.2 1.1-1.6-.5.6 1-1.1.2.8 1.8-1.1.1-1.4-.9-.7-1.6-.4-1.4-.7-.9-.9-1.2-.2-.6-.3-.1v-.5l-1-.6-.2-1 .1-1.4.1-.6-.3-.3-.3-.2-.5-.7-.7-.4-1.6-.7-.9-.7-1.5-.6-1.5-1.5.3-.2-.7-.8-.1-.7-1-.3-.5.9-.5-.7v-.7h.1l.3-.2-1.3-.3-1.2.7.1 1-.1.6.5 1 1.6 1 .9 1.7 1.8 1.6h1.3l.4.4-.4.4 1.5.8 1.2.6 1.5 1 .1.4-.2.8-1-1-1.4-.3-.6 1.3 1.2.7-.1 1.1-.7.1-.8 1.8-.6.1-.1-.6.3-1.1.3-.4-.7-1.2-.5-1-.7-.3-.5-.9-1.1-.3-.7-.8-1.2-.2-1.3-.9-1.5-1.3-1.2-1.2-.5-2-.8-.2-1.4-.7-.7.3-.9 1-.6.1-1.4 1.1-3.2-.5-2.3.6-.2 1.3.1 1.1-1.5 1.4-2.1.4-.1.7-1 1.1-.6 1.7.6 1.1-.9.9-.4 1.4-1.2.4-1.2 1.5-2.1.1-1.6-.1-1 .7-.6.8-.8-.2-.6-.6-.5-1.2-1.5-.3-.7.5-.8-.3-.9.2.3-1.6-.1-1.2-.7-.2-.4-.8.2-1.3.6-.7.2-.9.4-1.2v-.8l-.3-.8-.1-.6.1-1.5-.6-.9 2.3-1.4 2 .4 2.1-.1 1.7.4 1.3-.1h2.6l.8-1.2.3-4-1.6-2-1.1-1.1-2.4-.7-.1-1.5 2-.4 2.6.5-.5-2.2 1.5.8 3.6-1.5.4-1.6 1.4-.4 1.2-.4.8-.5 1.2-2.9 2.1-.8h1.2l.3-.4 1.3-.1.3.5.9-1-.3-.7-.2-1.1-.6-1.1-.1-1.9.2-.5.4-.6 1.3-.1.5-.5 1.1-.6v1l-.4.6.2.6.8.2-.3.8-.4-.2-1 1.3.4 1 .1.7 1.5.4v.7l1.5-.3.9-.6 1.7.8.8.6.9-.5 2.3-.9 1.8-.7 1.5.3.2.5h1.5l.2-.8 2-.6-.5-1.6-.1-1.5.6-1.2 1.3-.6 1.3 1.4h1.2l.1-1.5v-1.1l-.5.3-1-.7-.3-1.1 1.8-.5 1.7-.3 1.7.3h1.4l1.5-1.1-1.7-.8-2.5.1-2.5.7-2.2.4-1-1-1.5-.6.1-1.8-.9-1.7.5-1 1.2-1.2 2.8-1.9.9-.4-.3-.8-2-.8-2.3.5-1.2 1.3.4 1.1-2 1.4-2.5 1.6-.8 2.5 1.2 1.3 1.4 1.1-1.1 2-1.4.5-.3 3.1-.7 1.8-1.8-.2-.7 1.5-1.7.1-.6-1.8-1.4-2.1-1.3-2.7-1-1.1-2.8 2.1-1.9.5-2-1-.6-2-.6-4.2 1.3-1.2 3.6-1.5 2.6-1.9 2.4-2.5 2.9-3.4 2.1-1.3 3.4-2.1 2.8-.8 2.2.1 1.8-1.4 2.4.1 2.3-.4 4.3 1.3-1.6.4 1.7 1.1 1.3-.6 2.4 1.1 3.7.4 5.6 1.9 1.3.9.4 1.1-1.3 1-2.1.4-6.4-1.3-.9.2 2.5 1.3.3.8.5 1.9 1.9.5 1.2.5-.1-.9-1-.8.7-.7 3.7 1.2 1-.5-1.2-1.3 2.7-1.7 1.3.1 1.4.6.5-1.2-1.5-1.1.4-1-1.4-1.1 4 .6 1 1-1.6.2.3.9 1.3.6 2-.3-.1-1.2 2.6-.8 4.1-1.5 1 .1-.9 1.1 1.8.1.7-.6h2.5l1.7-.7 1.9 1 1.1-1.1-1.8-1 .4-.6 4.2.5 2 .6 5.8 2 .5-1-1.8-.9-.2-.3-1.7-.2v-.8l-1.3-1.3-.3-.6 1.6-1.5.1-1.5.8-.4 3.6.5.8.9-.5 1.4 1.1.5 1 1.2.9 2.3 2.1 1.1v1.2l-1.5 2.5 1.7.2.3-.6 1.2-.5v-.8l.7-.9-1.3-1v-1.1l-1.5-.1-.8-1 .1-1.7-2.4-1.4 1.7-1.1-1-1.2h.6l1.2.9.4 1.6 1.6.3-1.3-1.2 1.8-.7 2.7-.1 2.9 1-2-1.4-1.2-1.8 2-.3 3.1.1 2.6-.2-1.6-.9.7-1 1.4-.1 1.9-.8 3.1-.2.1-.4 3.1-.2 1.3.4 2.1-.9 2.3.1-.2-.7.5-.7 2.3-.6 2.6.5-1.3.4 3 .2 1.1.8.8-.4h3.6l3.5.8 1.6.6.5.8-.9.5-2.5.9-.6.5 1.8.2 2.2.4.9-.3 1.6 1.1.2-.5 1.8-.2 4.3.2 1.1.8 5.6.3-1.2-1.3 3 .3h2l3 .9 1.6 1-.1.7 2.9 1.3 2.8.7-.5-1.7 2.8.7 1.8-.4 3.1.5.4-.5 2.4.2-2.6-1.5 1-.7 12.8 1 2.3 1 4.8 1.3 4.9-.3 3 .3 1.9.7 1.3 1.2 2.2.5 1.3-.3 2.3-.1 2.9.4 2.3-.2 4.2 1.5 1-.5-2.4-1.1-.4-.8 4.8.5 2.7-.1 4.8.8 2.8.7zm-435.7-8.2 2.1.4 1.2.8 1.3.2 1.8-.8 2.2-.5 1.7.2 2.7-.7 2.6-.5.3.7 1.3-.4 1-.8.8.2.8 1.6 2.8-1.2-.9 1.3 1.8-.3 1-.5 1.5.1 1.4.7 2.6.7 1.6.3 1.4-.2 1.1.9-2.6.9 2.2.4 3.8-.3 1.3-.3.7 1.1 2.1-.9-.8-.7 1.3-.6 1.7-.1 1.2-.2.8.4.6 1 1.6-.2 1.9.8 2.3-.3 1.9.1.6-1.1 1.4-.3 1.7.6-1.1 1.6 1.7-1.3h1.1l1.7-1.7-.7-1.1-1-.7 1.4-1.9 2.4-1.2 1.5.3.8.7.5 1.9-1.7.9 2.2.3-1.1 1.8 2.6-1.4.9 1.1-1.1 1.3.6 1.2 2.1-1.3 1.9-1.4 1.2-1.9 1.8.1 1.8.2 1.3.9-.4.9-1.5.9.4.9-.6.9-3.4 1.2-2 .3-1.1-.6-1 .9-2.1 1.5-.9.8-2.3 1.2-2 .1-1.6.8-.7 1.2-1.8.2-2.6 1.5-2.7 2-1.4 1.5-1.3 2.2 2 .3-.3 1.7v1.5l2.2-.4 2.4.8 1.1.7.6.9 1.6.5 1.2.8 2.4.2 1.6.1-1 1.7-.3 1.9.2 2.2 1.5 1.9 1.4-.7 1.6-2 .5-3-.7-1 2.8-.9 2.2-1.4 1.4-1.3.4-1.3-.3-1.6-1.1-1.4 2.6-1.9.1-1.7.9-2.9 1.2-.4 2.2.5 1.3.2 1.4-.5 1 .6 1.3 1.1.2.7 2.4.1-.6 1.6-.5 2.3 1.2.3.6 1.1 2.5-1 2.2-2.1 1.3-.8.5 1.6 1 2.4.8 2.3-1 1.2 1.6 1 1 1.1 2.3.5.7.6.1 1.7 1.1.2.4.8-.5 2.1-1.3.8-1.2.7-2.8.6-2.3 1.7-2.7.3-3.2-.4h-2.3l-1.6.1-1.8 1.4-2.2.9-3 2.6-2.4 1.8 1.4-.3 3.3-2.6 3.8-1.7 2.3-.1 1.1.9-1.8 1.3-.1 2.2.1 1.5 1.8 1 2.6-.3 2.2-2.2-.3 1.4.9.7-2.3 1.3-3.8 1.2-1.8.8-2.2 1.5-1.1-.2.4-1.7 3.1-1.6-2.5.1-1.8.2.1.7-2 .9-1.8.7-1.9.6-1.1 1.2-.4.5-.3 1 .2 1.1.7.1v-.8l.4.5-.3.5-1.2.4-.7-.1-1.3.4-.8.1-.9.1-1.5.6 2.5-.4.3.4-2.4.6h-1l.1-.3-.6.6.4.1-.7 1.5-1.6 1.5v-.5l-.3-.1-.4-.5v1.1l.3.3-.1.8-.7.8-1.4 1.6-.1-.1.9-1.3-.7-.8.3-1.7-.6.9v1.3l-1-.4 1 .7-.4 1.9.4.2v.7l-.2 2-1.4 1.5-1.9.6-1.3 1.2-.9.2-1 .7-.4.7-2.1 1.3-1.2 1-1 1.2-.6 1.5v1.4l.2 1.8.5 1.4-.2.9.4 2.4-.3 1.3-.2.8-.6 1.3-.6.2-.8-.2-.1-.9-.6-.5-.6-1.7-.5-1.6-.1-.8.7-1.4-.3-1.1-1-1.7-.5-.3-1.9.9-.3-.1-.6-.9-1-.5-1.9.2-1.5-.2-1.3.1-.7.4.1.5-.2.8.3.4-.4.3-.6-.3-.7.4-1.2-.1-1-1.1-1.5.3-1.1-.5-1.1.2-1.5.4-1.9 1.6-1.9.8-1.2 1-.5.9-.4 1.5-.1.9.2.7-1 1.8-.6 1.5-.7 2.7-.3 1 .1 1.2.3.9.1 1.6.9 1.6.2 1.1.6 1 1.7.6.6.8 1.6-.6 1.4-.2 1.3-.3 1.1-.4 1.2-.8.6-1.2.4-1.7.4-.6 1.3-.5 1.9-.5 1.5.1 1-.2.4.4-.2 1-1.1 1.2-.6 1.3.3.3-.4.9-.7 1.6-.3-.5h-.4v.3h.3l-.1.6-.4.8.1.4-.3.7.1.2-.3 1-.4.6h-.3l-.4.7.5.4.2-.3.4.2.2.1.4-.3.5-.1.2.2.3-.1.7.2.8-.1.6-.2.3-.2.5.1.4.1h.5l.3-.2.8.3h.3l.4.4.5.5.6.3.4.5-.2.2-.1.5.1.7-.5.7-.2.8-.2.9.1.6v.9l-.3.2-.3.9.1.5-.4.5.1.6.2.3.4 1.1.6.8.7.9.6.7v.5h.7l.1-.1.5.5.9-.2.7-.5 1.1-.4.7-.6.9.1-.1.2 1 .1.8.3.5.7.6.5.9.1 1.4-1.4.7-.3.1-.6.4-1.7 1.1-1h1.1l.2-.5 1.3.2 1.5-1 .7-.5.9-.9.6.1.4.5-.4.7v.5l-1.1.2.5.9-.1 1.1-.8 1.2.6 1.6.7-.1.5-1.5-.5-.7v-1.6l2.2-.8-.1-.9.6-.7.5 1.4 1.3.1 1 1.1.1.7h1.5l1.9-.2 1 .9 1.3.3 1-.7v-.5l2.2-.1h2.1l-1.5.6.5.9 1.4.2 1.3 1 .2 1.6h.9l.7.4 1.1.8 1.1 1.3v1.1h.6l.9 1 .7.7 2.1.4.2-.4 1.4-.1 1.9.5.6.3 1.3.4 1.8 1.8.3.8.6-.1.4 1.1.9 3.6 1 .3v1.4l-1.3 1.7.5.6 3.1.3.1 2.1 1.3-1.4 2.2.8 3 1.2.8 1.2-.3 1.1 2.1-.6 3.4 1.1 2.6-.1 2.6 1.7 2.3 2.2 1.4.6 1.5.1.6.6.7 2.6.3 1.3-.6 3.3-.9 1.4-2.4 2.8-1 2.3-1.2 1.8h-.5l-.4 1.5.3 3.8-.3 3.2-.1 1.3-.5.8-.2 2.7-1.5 2.7-.2 2.1-1.3.9-.3 1.2h-1.9l-2.6.8-1.1.9-1.9.6-1.8 1.6-1.3 2.1-.1 1.5.4 1.1v2.1l-.3 1-1.1 1.1-1.4 3.6-1.2 1.6-1 1-.5 1.9-.9 1.2-.5 1.3-1.7 1.1-1.3-.4-.9.2-1.6-.8h-1.2l-1.2-1.1.1 1.1 2.4 1.7v1.4l1.2.9.1 1-1.1 2.6-2.2 1.1-3.2.4-1.8-.2.6 1.2v1.6l.5 1-.8.7-1.6.3-1.7-.8-.5.6.7 2 1.2.6.8-.6.7 1-1.3.6-1 1.3.3 2-.1 1.1h-1.5l-.9 1-.1 1.5 2 1.5 1.6.4v1.8l-1.5 1.1-.3 2.3-1.2.8-.3.9 1.1 2 1.4 1.1-.6-.1h-1.4l-.6.5-1.1.7.4 1.8-.6.1-1.9-.7-2.2-1.3-2.3-1.1-1-1.3.1-1.1-1.3-1.3-1.3-3.4v-1.9l1.1-1.5-2.5-.6.9-1.8-.5-3.3 2 .7-.3-4.2-1.3-.5.3 2.5-1.1-.3-.3-2.8-.5-3.8.4-1.4-1-2-.6-2.3h.6l.3-3.3.4-3.3.1-3-.9-3.1.2-1.7-.7-2.5.6-2.5-.3-4-.1-4.2-.1-4.6-.5-3.3-.6-2.9-1.9-1.2-.2-.8-3.7-2.1-3.3-2.2-1.5-1.3-.8-1.6.2-.6-1.7-2.7-2-3.8-1.9-4-.7-.9-.6-1.5-1.5-1.4-1.2-.8.5-.9-.9-1.9.5-1.5 1.3-1.2 1-1.6-.4-.8-.7.9-1.1-.9.4-.6-.3-1.8.6-.3.3-1.3.7-1.3-.2-.8 1-.5 1.2-.8-.2-.6.6-.1v-1.1l.4-.7.9-.1.7-1.3.7-1.1-.6-.5.4-1.1-.4-1.9.4-.5-.2-1.8-.6-1-.6-.6-.3-1.1.4-.6-.4-.1-.3-.7-.8-.5-.8.1-.4.7-.7.5-.4.1-.2.4.8 1.1-.5.3-.3.3-.8.1-.3-1.3-.2.4-.6-.1-.3-.8-.7-.2-.4-.2h-.8l-.1.4-.1-.3-1-.4-.3-.5.2-.3v-.5l-.5-.4-.6-.4-.6-.3-.1-.6-.4-.4v.6l-.3.5-.4-.6-.6-.2-.2-.4.1-.6.3-.6-.5-.3.4-.4-.5-.6-.8-.9-.3-.7-.7-.6-.8-.9.2-.3.3.3.2-.2-.3-.6-.5-.2-.2.5h-1l-.7-.2-.6-.4-1-.2-.4-.4-.9-.3-1.1-.1-.7-.4-.9-.8-1.7-2.2-.8-.7-1.4-.5-1 .1-1.4.8-.9.2-1.2-.5-1.3-.4-1.5-1-1.2-.2-1.8-1-1.4-1-.3-.5-1-.1-1.6-.7-.6-.9-1.7-1.2-.6-1.3-.3-1 .6-.2v-.5l.5-.6.1-.7-.4-.9v-.8l-.4-1-1.1-2.1-1.4-1.6-.5-1.2-1.3-.9-.2-.5.6-1.2-.8-.5-.7-1-.1-1.4-.8-.2-.8-1.1-.5-1 .1-.6-.4-1.6-.2-1.5.3-.8-1-.8-.6.1-.8-.6-.5.8v1l-.3 1.5.3.9.9 1.4.1.5.3.1v.7h.3v1.3l.4.5.1.8.8 1 .2 1.9.2.9.3 1-.1 1 .8.1.4.9.5 1-.1.3-.9.8h-.3l-.2-1.3-.9-1.1-1-1-.7-.6.4-1.5v-1.1l-.7-.6-.9-.9-.3.3-.3-.6-.9-.5-.7-1.2.1-.1.7.1.8-.8.3-.9-.8-1.4-.9-.6-.2-1.3-.2-1.3-.3-1.7-.1-1.8V281l-.6-1.1-.7-.3v-.6l-.9-.1-.4-.5-1.5-.2-.3-.3.2-1.2-.8-2-.3-2.9.2-.4-.4-.7-.6-1.7.5-1.7-.4-1.1 1.1-1.6.8-1.8.2-1.5 1.5-1.9 1.1-1.9 1.1-1.8 1.1-2.7.4-1.7.1-.9.4-.4 1.9.7-.2 1.9.7-.5.6-1.7.4-1.6h-.3l-1.8-1.9-.6-.9-2.3-.8.2-1.7.9-1.2-1.4-.8.8-1.6-.9-1.4.6-1-.3-.7-.9-.6.8-1.7-.8-1.5.6-1.8-1.4-.1-2.2-.1-1.3-.5-1.5-1.9-1.1-.4-1.9-.7-2.2.2-2-.8-1.1-.8-1.9.4-.8 1.2-.9.2-2 .3-1.8.7-2 .4.8-1.1 2.2-1.8 2.1-.6v-.5l-2.8 1.1-2 1.2-3.3 1.3.2.9-2.5 1.4-2.3.7-1.9.6-1.1.9-3.2.9-1.2.9-2.4.8-.9-.1-1.9.5-2 .7-1.8.6-3.1.6.1-.4 2.4-.8 2-.6 2.4-1.1 2.1-.2 1.4-.8 3-1.1.7-.4 1.6-.7 1.6-1.4 1.7-1.1-2.2.6-.2-.3-1.4.6-.1-.9-1 .7.3-1-2.1.8h-.9l.9-1.1.9-.7-.3-.7-2.2.4-.4-.9-.5-.4 1-1.1-.3-.8 1.6-1 2.2-1 1.5-1 1.3-.1.6.3 2.1-.9.8.2 1.6-.6.6-.8-.4-.3 1.7-.7h-.8l-1.9.4-.9.4-.6-.4-2.2.2-1.6-.4.2-.8-.6-1 2.8-.7 4-.9h1.1l-1.2.9 3-.1.1-1.1-1-.6v-.9l-.4-.8-1.2-.5 1.8-.9 2.4-.1 2.6-.8 1.3-.8 2.3-.8 1.5-.2 3.4-.8 1 .2 3.1-.9 1.6.3.1.8.9-.4 2.1.1-.5.4 1.7.3 1.5-.1 2.2.5 2.4.2.8.2 2-.3 1.5.5Zm68.4 12.8 1.5-.8h1.9l-.2.3-2.2 1h-1Zm15.8-18.1-.8-.8.4-.6.7-.1 2.8.1 1.6.9-.1.5h-1.4l-1.3-.1-1.6.2Zm-10.9 18.8.8-.6.5.1.2.3-1 1-.6-.2-.1-.5Zm-4.2-22.3-1.2.6-1.8-.1-1.2-.4 1.3-.8 2.1-.4.7.6Zm2.9-4h-.6l-2.2-.1.1-.4h2.4l.6.3Zm-1.8-1.9.9.5-.8.6-2.1.3-.6-.4v-.5l.5-.7 1.5.1Zm5.1 6.8-2-.2-2.9-.5.2-.9.5-.8-.7-.7-2.4-.1-1-.5 1-.7 2.4.1 1 .5h2.4l.7.5-.8.6 1.2.4.5.4h1.6l1.7.2 2.3-.4 2.6-.1 2 .1.9.6-.2.7-1 .4-2.1.3-1.5-.1-3.8.2Zm-23.6-5.9 1.5.3-.9.4-2.8.5-1.3-.5 1.5-.5Zm1.4-1 1.2.3-1.7.3h-2.1l.3-.2 1.7-.4Zm48.9 48.7-1.1 1.2-1.5 1.7 1.2-.7.9.5-.7.7 1.2.5.9-.5 1.4.6-.9 1.5 1.2-.4-.1 1.1.2 1.2-1 1.8h-.7l-1-.3.7-1.7-.3-.2-2.3 1.7-.9-.1 1.3-.9-1.3-.5-1.7.1h-3.1v-.6l1.1-.7-.5-.5 1.6-1.2 2.4-3.2 1.3-1.1 1.5-.7.7.1Zm-30.9-25.9 1.2.6 1.3.6-.3.8 1-.1.7.6-1.5.6-1.9-.5-.4-.8-1.9 1-2.5.9.1-1.1-2 .2 1.7-.9 1-1.4 1.4-1.6.9.1-.2.8.9-.3Zm14-12.5 1.6-.7 2.4.9 1.3.8-.2.7 2.6-.4.8 1.1 2.8.7.8.7.5 1.6-2.8.8 2.6 1.1 2 .4 1.2 1.6 2.1.1-.9 1.2-3.3 2.1-1.4-.8-1.4-1.7-1.9.3-.6 1 1 1 1.5.8.4.5.2 1.8-1.1 1.3-1.5-.5-2.9-1.4 1.3 1.5 1 1.1v.6l-3.6-.7-2.5-1-1.3-.9.7-.5-1.7-1-1.6-.8-.2.5-4.2.3-.8-.6 1.6-1.3 2.6-.1 2.9-.2-.1-.6.9-.9 2.6-1.7v-.8l-.2-.6-1.7-.9-2.4-.5 1.1-.5-.8-1-1.1-.1-.7-.6-1 .5-2.5.2-4.6-.4-2.5-.5-2-.2-.7-.6 1.9-.8h-1.9l.7-1.7 2.1-1.5 1.7-.7 3.6-.4-1.6 1.1.3 1 2.1-1.3 3.7-.7 1.1 1.7-.9 1.1Zm-18.2-2.9h2.6l2.1.4-2.9 1.5-1.8.3-2.3 1.2h-1.4l.3-1.5.6-.8 1.2-.7Zm-32.8-3.2 3.4-1.2 3.6-1h1.8l1.9-.2-1.4 1.2-1.5.5-1.2.1-3 .7-2.3.2ZM144 239l1.5-.2-1.9 2.2.3 1.6h-.6l-.3-.9v-.9l-.4-.6.3-.9.5-.6Zm72.7-44.1 2.1.2 2.7.5.3.8-.2.6-1.8-.2-1.5-.5h-2.7l1.7-.5-1.1-.3Zm-65.3 54.9-1 .3-2-.9-.1-.7-.9-.7v-.6l-1.4-.4.1-1 .4-.5 1.3.5.8.3 1.3.2.1.6.3 1 1 .8Zm37.8-47.4 1.5.4 3.2.1.8.4.7.7-2 .4-4.2 1.2-2.6 1.2-.7.7-4.2.8v-.7l-2.2-.9 1.2-.7 2.1-1.2 2.2-1.1-.3-1Zm19.4-2.2 1.4-.3 1.2.1-.5.8-1.4.7-4.5.3-3.8.7h-2l.4-.5 3.2-.7-5.8.2-1.5-.3 3.2-1.6 1.6-.4 3 .5 1.3 1 2.1.1-.4-1.5 1.7-.6 1.1.2-.3.7Zm-2.2 4.5.9.7-.5 1.6-.5 1.2 1.5.8 1.8.8-.7.8-2.2.1.3.7-.9.6-2.2-.3-2-.4-1.6.1-2.9.6-3.6.2-2.5.2-.1-.8-1.5-.5-1.3.2-.5-1.4 1-.2 2.3-.2h1.8l2-.3-2.2-.4-3 .2-1.8-.1-.2-.6 3.7-.7-2.1.1-1.9-.5 2.2-1.2 1.5-.7 4.4-1 1 .3-1.3.8 3.3-.5 1.1.8 2.1-.8.8.5-.3 1.7 1.2-.7.5-1.7 1.3-.3Zm7.3.6-.6-1.1 2.2-.8 1.2.4 2.5-.2-.1.4-1.8.8 1.4.7-1.3 1.5-2.6.7-1.2-.1-.4-.7-2.2-1.3.4-.5Zm-6.7-1.5h1.7l.7.3-2 1.1-1.1-1.1Zm14.4-5 .3.7-.6.9-1.5 1.2-2.3.1-1.1-.2.8-1-2.1.1.9-1.2 1.3.1 2.4-.6 1.6.1Zm8.6-5.8 1.2-.4 1.4-.1-.2-.3 2.8-.1.7.8 1.7.3 1.6.2.1 1 1 .5-2 .4-3.2 1.1-2.3.1-2.3-.2-.8-.6.6-.5 1.3-.4h-2.2l-.8-.5-.1-.6Zm7.1-1.7 2-.3h1.4l2.5-.2 2.3-.5 1.3.1.9.3 1.6-.7 1.8-.2 2.2-.1h3.5l.5.1 3.5-.2 2.3.1h2.4l3 .1 2.3.2 1.7.3-.3.4-3.3.5-3 .3-1.3.3h2.5l-3.4.8-2.2.4-3 1.2-2.6.2-1 .3-3.7.2 1.5.2-1.1.2.5.8-1.5.5-2.2.4-1 .6-2.1.5-.1.3h2.2l-.3.3-3.9 1-3-.5-3.8.3-1.7-.2-2.3-.1.5-.7 2.5-.4.3-1.1.9-.1 2.7.7-.9-1-1.7-.3 1.5-.6 2.4-.3.8-.6-1.2-.5.2-.8 3.2.1.8.2 2.3-.6-2.5-.1-4.2.1-1.6-.5-.4-.6-.9-.4Zm4.2 23-1.1.5-1.6.1.1-.9 1.1-.9 1.4-.3.8.5-.4.7Zm-26.1-3.6.4.7-1.2.6-1.5-.5-1.2.2-1.3-.8 1.6-.5 1.4-.8 1.1.5.6.3Zm28.6 36.4.5-.2 1.9.5 1.4.8-.1.4h-.8l-1.8-.6Zm-.9 5.6.3 1 1.1.2h1.4l-.9.8-.7.1-1.7-.8-.2-.7ZM75.3 307.6l.3.1.2.3.2.7v.1l-.8.5-.6.3-.4.3-.3-.2.2-.6-.1-.8.1-.2.4-.3v-.4l.1-.2h.1Zm-.7-1.4-.2.2-.6.2-.2-.5-.1-.1v-.2l.2-.1.6.2Zm-1-.9-.2.2h-.9l.2-.3Zm-1.9-1.1.1.2.3.6-.1.1h-.1l-.6-.1-.1-.4-.1-.1Zm-2-1-.1.5-.3.2-.5-.4.2-.1.3-.2Zm34.7-76.2.9.2-.5.7-1.2.3-.6-.4-.4-.5Zm15 4.5.8.1.1.6-2 .9-2.1.7-.3-.5.5-.8 1.9-.7Zm-16-10.7.5.3 1-.2.7.5 1.1.3-.3.2-1.5.3-.7-.4-.1-.3-1.4.1-.2-.1Zm487.3 132.9 3 1.4 3.2 1.2 1.2 1 .9 1 .2 1.2 2.8 1.3.4 1.1-1.7.2.3 1.4 1.5 1.3.9 2.1h1l-.2.9 1.3.3-.5.4 1.7.9-.3.6-1.1.1-.4-.5-1.5-.3-1.7-.3-1.2-1.3-.9-1.1-.7-1.8-2.2-.9-1.5.6-1.2.7.1 1.5-1.5.7-.9-.3-1.8-.1-1.4-1.7-1.7-.4-.5.6h-2.2l.8-1.6 1.2-.6-.3-2.2-.7-1.7-3.3-1.7-1.5-.2-2.5-1.9-.6 1-.7.2-.3-.7v-.9l-1.3-1 1.9-.8 1.2.1-.1-.6h-2.6l-.6-1.2-1.6-.3-.7-1.1 2.3-.4 1-.7 2.8.8.2.8.5 3.3 1.7 1.2 1.6-2.2 2-1.2h1.6l1.5.7 1.2.7Zm20.4 2.2.6.6.2 1.1-.6.5-.3-1.2-.3-.8-.8-.6-1-.9-1.2-.6.5-.5.9.6.6.4.7.5Zm-2.6 4.4-1 .5-1 .5h-.9l-1.4-.6-.9-.6.1-.6 1.6.3 1-.2.3-.9.2-.1.1 1.1 1.1-.2.5-.7 1-.7-.1-1.2h1l.4.3-.1 1.1-.7 1.3-.9.1Zm6.1-1 .5.5.8 1.2.7.7-.3.6-.5.2-.7-.8-.6-1.3-.3-1.5.3-.2Zm-52.7 8.2-1.2 1.6-1.6.4-.2-.2.3-.7.8-1.3 1.8-.8.3-.5 1.5-.4 1.3-.1.5-.2.7.2-.7.6-1.9.8Zm16.5-5-.1-1.6.3-.7.5-.7.3.6v1Zm-32.8-25.1 1.3-1.4.8-1.6h.7l1 1 .1.9 1.2.5 1.5.7-.1.7-1.2.1.4 1-1.3.7-.9 1.9 1.3 1.9-.3.9 2 1.9-2 .2-.6 1.4v1.9l-1.7 1.4v2l-.8 3.1-.2-.7-2.1.9-.6-1.3-1.3-.1-.8-.6-2.1.7-.6-1-1.2.1-1.4-.2-.3-2.7-.8-.6-.9-1.7-.2-1.8.2-1.9 1-1.3 1.3.7 1.4-.4.3-1.7.7-.4 2.1-.5 1.2-1.6.8-1.3.7-.7Zm24.7 16.7 1.9.6.6 1.6-1.5-.9-1.4-.1-1 .1-1.2-.1.4-1.1Zm-4.5 2-1.2-.3-.3-.9 1.8-.1.4.7Zm2-12.1.1 1.1 1.1.2.2.8-.1 1.8-.9-.2-.3 1.3.7 1-.5.3-.7-1.3-.5-2.6.3-1.6Zm-8.8 2.7 2.1-.1 1.7-1.5.3.5-1.4 2-1.3.4-1.7-.4-2.9.1-1.6.3-.2 1.5 1.5 1.8 1-.9 3.3-.7-.2.9-.7-.3-.8 1.2-1.6.8 1.6 2.6-.3.7 1.5 2.4-.1 1.3-1 .6-.6-.7.9-1.7-1.8.8-.4-.6.3-.7-1.2-1.2.2-2-1.2.6v5.3l-1.2.3-.7-.6.6-1.9-.2-2h-.7l-.5-1.4.7-1.3.3-1.6.9-3.1.4-.8 1.5-1.5 1.3.6Zm-5.6 22.6-2.2-1.4 1.7-.4.8.6.6.6-.2.6Zm2.1-3.5 1.2-.2 1.7-.7-.4 1.1-2.7.6-2.3-.2.1-.8 1.4-.4Zm-5.3-.4 1.1-.1.3.8-2 .4-1.3.3h-.9l.7-1.2h1l.5-.7Zm-16.9-3.9.2.7 3.4.2.4-.8 3.2 1 .5 1.3 2.6.3 2.1 1.3-2.1.7-1.8-.8-1.6.1-1.8-.2-1.6-.4-2-.7-1.3-.2-.7.2-3.2-.8-.2-.9-1.6-.1 1.3-2 2.1.1 1.4.8Zm-6.9-10.9.3 1.5.6 1.1 1.3.2.8 1.3-.5 2.5-.2 3.1-1.9.1-1.4-1.7-2.2-1.7-.7-1.2-1.3-1.7-.9-1.5-1.3-2.8-1.5-1.7-.5-1.8-.7-1.6-1.6-1.2-1-1.8-1.3-1.1-1.9-2.3-.2-1 1.1.1 2.7.4 1.7 2 1.4 1.3 1 .9 1.7 2.2h1.8l1.4 1.4 1.1 1.7 1.3.9-.7 1.7 1 .7ZM239.2 455.2l.9.9 1.2 1.4 2.4 1.2 2.2.5-.3.9-1.4.1-1-.6-.2.7-1.1.6h-.7l-.9-.2-1.3-.6-1.7-.2-2.3-1.1-1.9-1-2.9-2.2 1.4.4 2.6 1.3 2.2.7.5-.9v-1.3l1.1-.8Zm-20.1-143.5-1.1-.3-.9.1-1-.1-.9.3-.8-.6.2-.6 1.6.2 1.3.2.6-.4-.7-.9.1-.8-1-.3.4-.6 1.1.1 1.5.3.2-.3h1.3l1 .5h.5l.2.7 1-.1-.2.6.8.1.8.8-.8.8-.7-.4h-.8l-.6-.1-.4.4-.6.1-.2-.5-.6.3-.9 1.4-.4-.3ZM453 192.5l2.2-.4 3.1.7 4.2 1.4 1 1.3-2.4.2-3.8-.4-2.5-.6-1.9-1-1.9-.3Zm13.4 2.4 3.9.9.3.6-6.3.6.3-2 .8-.2Zm49.4 4.8 3.4.1 5.5.8.4 1.2h-4.7l-1.6.4-3.7-1.1-.6-1.1ZM529 201l3.7.4-.7.7-2.2-.2-3.1-.6-.3-.5Zm-6.8 3.2.5-.6 1.4-.2 2.5.6.6.5h-1.9l-2.8-.2ZM396 193.1l2.2-.3h1.7l.5.4.5-.4.9-.2 2 .3-.4.2-1.4.2-1 .1-.1.2-1.3.3-1.4-.4.4-.4Zm15.4 10.5 2.4-1.4-.7-.8 2.4-.8 3.6-1 4-.3 1.8-.6 2.2-.2 1.3.6-.6.5-3.9.8-3.5.7-3.1 1.6-1.2 1.6-1.3 1.6.8 1.3 3.1 1.4-.7.2-4.4-.2-.6-.8-2.6-.4-.5-.9 1.2-.4-.4-.9 1.9-1.4Zm146.7 36 1.8 1.9 1.3 1.9 2 2 3.9 3.5-2.7-.7.9 2.9 2.7 2 .8 1.4-1.9-1.2-.1 1.5-1.3-1.6-1-2-1.5-2.1-.6-1.5-1.7-2.6-2.2-1.9-1.7-2.7.7-.9-1.2-.9.4-.3Zm21.2-31.2-1.3.1-1-.5.8-.7zm-470.8-1.1.2-.1h1.1l1.3.5-.4.2-1.9.4-1.9.1zm100.6 86.5.8-.1h1.1v.6l-1.9.3Zm2.1-.5 1.2 1-.5 1.4-.3-.2.2-1.1-.6-.8Zm-1.3 3.8.5.1.3 1.7-.2 1.1-.4.1-.2-1.1-.6-.6ZM250 453.7l1.5-1.2 1.4.5.7-.8 1.5.9-.3.7-1.9.5-.9-.6-1 .8Zm111.2-259.3.4-.5 1.7-.1 1.6.5 4.2 1.1-3 .6-.4 1.1-1.1.3-.3 1.3h-1.5l-2.8-.9 1-.5-1.8-.5-2.6-1.3-1-1.1 3.2-.5.7.5Zm14.5-.6-1.6.8-3.4.2-3.6-.3-.3-.4h-1.7l-1.4-.7 3.5-.4 1.8.4 1.1-.4 3.1.3Zm-2.4 3.3-2.6.6-2.2-.4.7-.3-.8-.5 2.4-.3.6.5Zm-83.7-6.8 4.3-.7h4l1.7-.4 4-.1 9 .1 6.7 1-2.3.5-4.4.1-6.2.1.5.2 4.1-.1 3.3.4 2.4-.4.8.5-1.5.8 3.1-.5 5.8-.5 3.4.2.6.6-5 1-.7.3-3.8.2 2.7.1-1.6 1.1-1.2.9-.2 1.7 1.3 1-2 .1-2.1.5 2.1.8.1 1.4-1.4.1 1.5 1.4-2.9.1 1.4.7-.5.5-1.9.3h-1.8l1.4 1.1-.1.8-2.4-.7-.7.4 1.6.4 1.6 1.1.2 1.3-2.4.4-.9-.7-1.4-1 .2 1.2-1.7.9h3.5l1.8.1-3.8 1.5-3.9 1.4-4 .6h-1.5l-1.6.7-2.3 1.8-3.2 1.3h-1l-1.9.5-2.1.4-1.5 1.1-.3 1.2-1 1.2-2.7 1.5.2 1.4-1 1.5-1.2 1.8-2.1.1-1.7-1.5h-2.8l-1.1-1-.4-1.8-1.8-2.2-.3-1.2.4-1.6-1.3-1.7.9-1.3-.7-.6 2.1-2 2.3-.7.7-.7.8-1.3-1.7.6-.8.2-1.3.3-1.4-.6.3-1.1.9-.9 1.2-.1 2.5.5-1.8-1.1-1-.6-1.3.3-1-.4 2.1-1.6-.5-.6-.5-1.2-.8-1.7-1.3-.6.4-.7-2.9-.9-2.6-.1H261l-3.1.2-1.2-.5-1.5-1 3.5-.5 2.5-.1-4.9-.4-2.4-.6.6-.6 5.1-.7 4.9-.7.8-.6-2.9-.5 1.5-.5 4.8-1 1.8-.1v-.7l3-.3 3.7-.2h3.6l.9.4 3.6-.7 2.4.5 1.6.1 2.1.4-2.3-.7Zm160.5 257 .8.7 1.4.2-.1.4-.7.9-2.4.1.3-1 .4-.9Zm-93-185.8 1-.7.4 1.7-.5 1.6-.8-.4-.4-1.4Zm-128.5 49.3.8.1.3.4-.5.6-1.3-.1-1 .1v-.9l.3-.2Zm-19.6 0 1.2.2.9.5.2.5-1.2.1-.6.3-.9-.3-.9-.7.2-.5.8-.2Zm-6.7-9.6 1.4.2h1.4l1.5.7.5.7 1.7-.2.5.5 1.3 1.2.9 1 .6-.1 1 .5-.2.5 1.2.1 1.2.9-.2.4-1.2.3-1.2.1-1.1-.2-2.5.2 1.3-1.1-.7-.5-1.1-.2-.5-.6-.2-1.1h-1l-1.5-.5-.5-.4-2.2-.3-.5-.4.7-.6-1.7-.1-1.4 1.1h-.7l-.3.5-.9.3-.7-.2 1-.7.5-.7.9-.5.9-.4 1.3-.2Zm227.2 72.6.4.9.4 1.3.1 2.5.4.9-.2 1-.3.6-.6-1.2-.3.6.2 1.5-.2.9-.5.4-.2 1.8-.9 2.4-1.1 2.8-1.4 3.8-.9 2.9-1 2.4-1.4.4-1.6.9-.9-.5-1.3-.8-.4-1 .1-1.8-.5-1.7v-1.4l.4-1.5.8-.4.1-.7.9-1.5.3-1.3-.4-1-.2-1.3v-1.8l.6-1.2.3-1.3h.9l1-.5.7-.3.7-.1 1.1-1.1 1.5-1.3.6-1-.2-.9.7.3 1-1.4.1-1.3.7-.9Zm203.9 7 .8 1.1-.6.3-.4-.9Zm-.6-.5-.2-.5.3-1.6.7.6v1.7l-.5-.3ZM386.5 276.4l-.1.6-2.4.2v-.3l-2-.4.2-.9 1 .7 1.2-.1 1.3.1v.4Zm-52.7-37.1.2 1.4-1.2 1.7-2.7 1.2-2.2-.3 1.4-2.1-.7-1.9 2.1-1.5 1.1-.9 1.3-.1 1.6 1.2Zm294.5 152.1 1 1.2.6 1-.8.5-.8-.6-.9-.9-.8-1.1-.8-1.4v-.7h.7l.8.7.6.7Zm-1.9-21.6.4.7-1.2-.1-.5-1.2 1 .5Zm-.5-1.8-.3.3-1.1-1.7-.2-1.2h.6l.4 1.6Zm-1.5.5-.7.1-1-.2-.4-.4.2-.8 1.2.3.5.5Zm-1.7-3.8.3.7.1.4-1.3-.9-.9-.7-.6-.7.3-.2.8.5Zm-4.2-2 .7.7-.4.1-.7-.5-.7-.8.1-.3Zm11.2 67.4-1.3 1.1-1.7 1.4-1.8.8.1-.5-.5-.3 2-1.7.1-1.1-1.2-.8.5-.7 1.6-.7 1.1-1.6.7-1.3.1-1.4.3-.3-.4-.9-.3-1.8v-1.4l.7-.2.4 1.1 1 .6-.5 1.8v2.1l.8-1.4.4.6-.6 1.5.9.7 1 .2 1.4-.8.7.2-1.5 1.8-1.2 1.2h-1.2l-.8.6-.4.9Zm-16.2 7.1 2.1-1.1 1.6-1 1.7-1.5 1-.5.9-1.1 1.7-1-.2.9-.1.8 1.6-.8v.8l-.6.9-1.2.9-2 1.5-1.4.8v1h-1.3l-1.8.8-1.4 1.3-2.3 2-1.9.9-1.2.6-1.4-.1-.5-.6-1.6-.2.2-.7 1.9-1.5 3.3-2 1.3-.3Zm-31.9-5.5.9.1-1.2 2.4-1 .7-1 1.6-.3-.5-1.9 1.4-.3-.1-.9-.1v-1.7l.5-1.4v-1.7l.5-1 1 .2 1.2.7 1-.3Zm-27.9-17.6-2.1 1.1-1.6.5-.7 1-.9.9H547l-1.1.2-1.4-.4-1.2.2-1.2.1-1.4 1.1-.4-.1-1.1.6-1 .7-1.2-.1h-1.1l-1.3-1.3-.7-.4.4-1.2.9-.3.4-.4.2-.8.7-1.4.2-1.2-.3-2.1.1-1.1.4-1.2-.3-1.3.1-.6-.5-.8.2-1.7-.6-1.6v-.8l.5.8-.1-1.9.7.6.3.8.3-1-.5-1.6v-.7l-.3-.6.5-1.2.4-.5.5-1 .1-1.2 1-1.5-.2 1.6 1-1.4 1.5-.7 1.1-.9 1.4-.7.8-.2.5.3 1.5-.8 1.1-.2.3-.5.5-.1h.9l2-.6 1.1-.9.6-1.1 1.2-1 .3-.8.2-1.2 1.5-1.7.4 1.8.8-.4-.4-1 .7-1 .7.5.4-1.6 1.1-1 .6-.8.9-.3.1-.6.7.2.2-.5.8-.3.8-.3 1.2 1 .8 1.2h1.1l1 .2-.2-1.1 1.1-1.7.9-.5-.2-.5.9-1.2 1.1-.7.9.3 1.5-.4.1-1.1-1.2-.6 1-.3 1.1.5.8.8 1.4.5.5-.2 1 .6 1.1-.5.7.1.4-.3.7 1-.6 1-.8.9h-.6l.1.9-.7 1-.8 1v.5l1.2 1.2 1.3.6.7.7 1.1 1.2h.5l.8.6.1.6 1.5.7 1.3-.7.6-1.1.5-.9.4-1.1.8-1.7-.1-.9.3-.6-.1-1.2.5-1.5.4-.5-.2-.6.6-1.1.5-1.1.1-.6.7-.8.4 1v1.3l.4.2-.1.9.5 1v1.2l-.2.7.3 1.6 1.3-.7.4.8.7.8-.3.9v1.8l.1 1 .4.2.1 1.8-.4 1 .2 1.4 1.7 1.1 1 1 .9.9-.4.4.7 1.3.1 2.2.8-.4.4.9.5-.3-.3 2.1.9 1.3.5.8.8 1.6v1.7l-.4 1.1-.5 1.3.2 1.7-.8 1.8-.6 1-1.2 1.8-.4 1.2-.9 1.5-1.5 1.8-1.7 1-1.3 1.6-1 1-1.3 1.8-1.1 1-1.1 1.5-.9 1.4-.2.7-1.3.7-1.8.1-2 .8-1.1.8-1.4.9-.9-.9-.8-.4.7-1.1-1 .4-2.2 1.5-1.1-.6-.8-.3-.9-.1-1.3-.6-.5-1.3.4-1.5.1-1-.5-.9-1.4-.2.9-1 .2-1.5-1.3 1.4-1.7.4 1.4-1.2.7-1.1 1-1 .5-1.6-2 1.8-1.4.7-1.2 1.6-1-.8.5-1.1-.5-1.5-.6-.8.5-.4-1.7-1.3h-1.1l-1.3-1-3.1.2-2.4.7-2.1.7Zm-67.3-80.9-.2 2.1-.7.5-1.5.5-.9-1.6-.4-2.9.6-3.3 1.3 1.1.9 1.4Zm46-21.8-1.5-.6-.3-1.8.7-.9 1.8-.6 1 .1.5.8-.6.9-.2 1.1Zm18.6-12.6-.2 3.2-.4 1.7-1.3-1.7-.5-1.5.5-2 1-1.6.9.6Zm-183.8-28.2 1.3-.1-.5 1.6.2.6-.3 1-1.3-.7-.8-.2-2.3-1.1.2-1 1.9.2Zm-10-5.6.8-.6 1 1.5-.2 2.6-.7-.1-.6.7-.7-.6-.1-2.4-.4-1.2Zm4.2-30 .6 1-.8 1.5-1.7-1.1-.2-.8Zm-22.9 5.2.2-1.1-1-1.2-1.8-.4-.3-.5.5-.8-.5-.6-.8.9v-1.8l-.7-1 .6-1.9 1.1-1.5 1.2.1 1.8-.2-1.6 2.1 1.5-.3h1.6l-.4 1.6-1.4 1.7 1.5.1.1.2 1.4 2.2 1 .4.9 2.2.4.7 1.9.4-.2 1.2-.8.6.6 1-1.3 1h-2.1l-2.6.6-.7-.4-1 .9-1.5-.2-1 .7-.9-.4 2.3-2 1.4-.5-2.4-.3-.4-.8 1.6-.6-.8-1 .3-1.3ZM323.3 216l-.4 1.2 1.4 1.2-1.9 1.3-4.1 1.3-1.3.3-1.8-.3-3.8-.5 1.5-.8-2.9-.9 2.5-.3v-.6l-2.8-.4 1.1-1.1 2.1-.3 2 1.2 2.2-1 1.6.5 2.4-.9Zm230.5 106.6-1.1-1.5h1.5l.7.8-.2 1.7Zm3.7 5.5.3-.5.1-1.3.9-.1-.1 1.4 1.1-2v1.9l-.5.7-.4 1.3-.5.6-1.2-1.4Zm6.9 3.2.3 1.4.2 1.1-.5 1.9-.8-2.1-.7 1 .6 1.5-.4 1-2.2-1.2-.5-1.5.4-.9-1.2-1-.5.9-.8-.1-1.2 1.1-.3-.6.5-1.7 1.1-.6.9-.7.7.9 1.3-.6.2-.9h1.2l-.3-1.6 1.6 1 .2 1Zm-14-1.8-2.1 1.9.7-1.4 1.2-1.2.9-1.5.7-2 .5 1.7-1.1 1.1Zm4.3-18.1-.2.8.9 1.5-.2 1.7-.9.6v1.7l.6 1.6 1 .2.7-.2 2.3 1.1v1.1l.6.5v.9l-1.5-1-.8-1-.3.7-1.3-1.2-1.6.3-.9-.4v-.9l.5-.5-.6-.5-.1.8-1.1-1.2-.4-.9-.3-2 .8.7-.4-3.2.3-1.8h1l1.2.6.4-.6Zm1.5 13.8-.4-.9 1.1.6h1.1l.1.8-.7.9-1.1.6-.1-.9Zm5.9-1.5.7 2.3-1.4-.6.1.7.6 1.3-.8.4-.2-1.4-.6-.1-.4-1.2 1.1.1-.1-.7-1.3-1.6 1.7.1Zm11.7-55.2-.5 2.1 1 2.1.1 1.6.7 1-.2 1.5-1.7.9-2.9.2-1.4 2.3-1.4-.8-.7-1.5-2.7.4-1.6 1h-1.9l2.2 1.5.1 3.5-.7.9-1.1-.8-.3-1.9-1.2-.6-1.2-1.4 1.3-.6.4-1.3 1.3-1 .6-1.4 3.1-.6 1.9.4.2-3.7 1.5 1 1.5-2 .6-.8-.2-2.5-1.4-2.3.1-1.3 1.5-.3 2.3 2.8Zm-.7-9.6.7-.9 1.6 2.3-2 .5-.4 2-3.2-1.4.3 2.3h-1.8l-1.3-2v-1.6l1.6-.1-1.1-2.8-.4-1.5 3.1 2.1 1.6.6Zm-9.9 21.3.4-1.2 1.1.2.3-.8 1.4.4.5.7-.5 1.2-.9-.6-.7.4v1.2l-1.3-.5Zm-166-3.4.2-.5h1.2l1.4-.6-1 .8.2.4.1.2-1.7.8-.8-.2-.5-.9Zm-161.8 49.8 1-.3.3.1-.1 1.5-1.5.2-.3-.2.6-.5Z"/>
+<clipPath id="bClip"><use href="#bInk"/></clipPath>
+<path id="waIco" d="M12 2a10 10 0 0 0-8.6 15.1L2 22l5-1.3A10 10 0 1 0 12 2zm0 18.2a8.2 8.2 0 0 1-4.2-1.2l-.3-.2-3 .8.8-2.9-.2-.3A8.2 8.2 0 1 1 12 20.2zm4.5-6.1c-.2-.1-1.5-.7-1.7-.8s-.4-.1-.6.1-.7.8-.8 1-.3.2-.5.1a6.7 6.7 0 0 1-3.3-2.9c-.3-.4.2-.4.7-1.3.1-.2 0-.3 0-.4l-.8-1.8c-.2-.5-.4-.4-.6-.4h-.5a1 1 0 0 0-.7.3 3 3 0 0 0-.9 2.2 5.2 5.2 0 0 0 1.1 2.7 11.8 11.8 0 0 0 4.5 4c1.7.7 2.3.8 3.2.6a2.7 2.7 0 0 0 1.8-1.3 2.2 2.2 0 0 0 .2-1.3c-.1-.1-.3-.2-.5-.3z"/></defs></svg>
+
+<a class="sr" href="#conteudo">Pular para o conteúdo</a>
+<header class="top lp-top">
+  <div class="bar">
+    <span class="logo" aria-label="Birds Idiomas">
+      <svg viewBox="28 12 502 478" aria-hidden="true"><use href="#bInk" fill="#1F3F46"/><use href="#bChest" clip-path="url(#bClip)" fill="#D4B97F"/></svg>
+      <span class="wm"><b>BIRDS</b><i>IDIOMAS</i></span>
+    </span>
+    <a class="btn" data-wa data-int="Aula experimental" href="https://wa.me/5561992247373" target="_blank" rel="noopener">Agendar aula experimental</a>
+  </div>
+</header>
+
+<main id="conteudo">
+
+  <!-- 1. ENTRADA -->
+  <section class="hero lp-hero">
+    <div class="wrap">
+      <div>
+        <p class="eyebrow">Método VOAR · inglês online e ao vivo</p>
+        <h1>Você não aprendeu português decorando regras.</h1>
+        <p class="lead">Então por que continuar tentando aprender inglês assim? Na Birds, você aprende pelo caminho que já funcionou uma vez na sua vida: <strong>vendo, ouvindo, sentindo e repetindo</strong>, até falar sem traduzir.</p>
+        <div class="actions">
+          <a class="btn" data-wa data-int="Aula experimental" href="https://wa.me/5561992247373" target="_blank" rel="noopener"><svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><use href="#waIco"/></svg>Quero minha aula experimental</a>
+        </div>
+        <p class="micro">Você fala direto com a Birds pelo WhatsApp.</p>
+        <ul class="facts">
+          <li><strong>8 anos</strong>ensinando inglês</li>
+          <li><strong>+350 alunos</strong>atendidos</li>
+          <li><strong>Ao vivo</strong>com professor</li>
+        </ul>
+      </div>
+      <div>
+        <div class="vbox"><video controls playsinline preload="none" poster="/video/video-metodo.jpg" width="1280" height="720"><source src="/video/metodo-voar.mp4" type="video/mp4">Seu navegador não reproduz este vídeo.</video></div>
+        <p class="vcap">Entenda o método em 3 minutos.</p>
+      </div>
+    </div>
+  </section>
+
+  <!-- 2. O PROBLEMA -->
+  <section class="band dark lp-pain">
+    <svg class="mapbg" viewBox="24 180 640 290" aria-hidden="true"><use class="map" href="#bMap"/></svg>
+    <div class="wrap">
+      <p class="eyebrow gold">O problema não é você</p>
+      <h2>Anos de curso. E, na hora de falar, trava.</h2>
+      <div class="pain-cols">
+        <p>O Brasil tem mais de 200 milhões de habitantes, e poucos falam inglês. Não é falta de esforço nem de capacidade. É a ordem do ensino.</p>
+        <p>A maioria dos cursos começa pelas regras, pela leitura e pela escrita. Imagine uma criança que precisasse aprender a ler e a escrever antes de dizer a primeira palavra. Ela ia travar, exatamente como tanta gente trava no inglês.</p>
+        <p class="cost">E cada ano sem falar cobra o seu preço: a reunião em que você fica calado, a viagem em que depende de alguém, a oportunidade que fica com outra pessoa.</p>
+      </div>
+      <p class="punch">A fala vem primeiro. Sempre foi assim.</p>
+    </div>
+  </section>
+
+  <!-- 3. COMO UMA CRIANÇA -->
+  <section class="band">
+    <div class="wrap split">
+      <div class="prose">
+        <h2>Do jeito que uma criança aprende</h2>
+        <p class="big">Antes de ler, ela vê. Antes de escrever, ela ouve. Antes de conhecer qualquer regra, ela já fala.</p>
+        <p>Ninguém explicou gramática para você aos três anos de idade. Você viu, ouviu, sentiu e repetiu, e a língua ficou. O Método VOAR traz esse mesmo caminho para dentro da aula.</p>
+        <p>Por isso não existe aula separada de gramática, leitura e escrita. Elas vêm naturalmente, enquanto você aprende a falar.</p>
+      </div>
+      <div class="ph"><img src="/img/criancas.webp" alt="Professora e menina aprendendo com cartões coloridos" width="1200" height="800" loading="lazy"></div>
+    </div>
+  </section>
+
+  <!-- 4. VOAR -->
+  <section class="band sand">
+    <div class="wrap">
+      <div class="shead"><div><h2>Ver. Ouvir. Associar. Reproduzir.</h2><p class="lead" style="margin-top:12px">Quatro etapas, na mesma ordem em que você aprendeu a sua primeira língua.</p></div></div>
+      <ol class="steps voar">
+        <li data-l="V"><h3>Ver</h3><p>Tudo começa pelos olhos. Cada palavra chega com uma imagem marcante, e você entende o significado sem passar pelo português.</p></li>
+        <li data-l="O"><h3>Ouvir</h3><p>A imagem vem ligada ao som real da palavra. Você aprende o inglês como ele soa de verdade, e não como está escrito.</p></li>
+        <li data-l="A"><h3>Associar</h3><p>Imagem, som e emoção se ligam. Quanto mais forte a emoção, mais fácil lembrar. É por isso que fica.</p></li>
+        <li data-l="R"><h3>Reproduzir</h3><p>Você fala desde a primeira aula. Repete, repete e repete, até sair natural, sem pensar e sem traduzir.</p></li>
+      </ol>
+    </div>
+  </section>
+
+  <!-- 5. FRASE FORTE -->
+  <section class="band lp-say">
+    <div class="wrap">
+      <p>O que você <em>vê</em>, você lembra.<br>O que você <em>sente</em>, você não esquece.<br>O que você <em>repete</em>, vira seu.</p>
+    </div>
+  </section>
+
+  <!-- 6. DOIS CAMINHOS -->
+  <section class="band">
+    <div class="wrap">
+      <div class="shead"><div><h2>Dois caminhos. Só um começa pela fala.</h2></div></div>
+      <div class="vs">
+        <div class="old"><h3>O jeito de sempre</h3><ul><li>Começa pelas regras de gramática</li><li>Traduz palavra por palavra</li><li>Decora listas que somem na semana seguinte</li><li>Fala pouco, com medo de errar</li></ul></div>
+        <div class="new"><h3>Método VOAR</h3><ul><li>Começa pela imagem e pelo som</li><li>Entende sem traduzir</li><li>Memoriza pela emoção e pela repetição</li><li>Fala desde a primeira aula, e errar faz parte</li></ul></div>
+      </div>
+      <div class="actions" style="margin-top:36px"><a class="btn" data-wa data-int="Aula experimental" href="https://wa.me/5561992247373" target="_blank" rel="noopener">Quero aprender pelo caminho certo</a></div>
+    </div>
+  </section>
+
+  <!-- 7. A CENA -->
+  <section class="band sand">
+    <div class="wrap">
+      <div class="shead"><div><h2>Agora imagine a cena</h2></div></div>
+      <div class="ess">
+        <div><h3>Na reunião</h3><p>Alguém faz uma pergunta em inglês, e você responde na hora, sem montar a frase em português antes.</p></div>
+        <div><h3>Na viagem</h3><p>Você pede, pergunta, conversa e resolve. Sem depender de ninguém e sem apontar para o cardápio.</p></div>
+        <div><h3>No dia a dia</h3><p>O filme, a série e a música deixam de ser barulho e passam a fazer sentido.</p></div>
+      </div>
+      <p class="after">Isso não é talento. É o caminho certo, repetido até virar natural.</p>
+    </div>
+  </section>
+
+  <!-- 8. DEPOIMENTOS -->
+  <section class="band">
+    <div class="wrap">
+      <div class="shead"><div><h2>Quem trocou de caminho</h2><p class="lead" style="margin-top:12px">O que dizem os alunos da Birds.</p></div></div>
+      <div class="quotes" id="quotes"></div>
+    </div>
+  </section>
+
+  <!-- 9. PARA QUEM É -->
+  <section class="band sand">
+    <div class="wrap">
+      <div class="shead"><div><h2>Seja honesto com você</h2><p class="lead" style="margin-top:12px">O Método VOAR não é para todo mundo. E tudo bem.</p></div></div>
+      <div class="vs fit">
+        <div class="new"><h3>É para você se</h3><ul><li>Já estudou inglês e trava na hora de falar</li><li>Precisa do inglês no trabalho, nas viagens ou nos estudos</li><li>Quer aprender sem decorar regras e listas</li><li>Quer aula ao vivo, com professor, e não só um aplicativo</li></ul></div>
+        <div class="old"><h3>Não é para você se</h3><ul><li>Quer só estudar gramática para uma prova</li><li>Não está disposto a falar desde a primeira aula</li><li>Procura uma fórmula mágica, sem prática nem repetição</li></ul></div>
+      </div>
+    </div>
+  </section>
+
+  <!-- 8. GARANTIA -->
+  <section class="band dark guar">
+    <svg class="mapbg" viewBox="24 180 640 290" aria-hidden="true"><use class="map" href="#bMap"/></svg>
+    <div class="wrap">
+      <div>
+        <h2>Garantia de fluência <em>em 1 ano</em></h2>
+        <p class="lead" style="margin-top:16px">Válida apenas para o plano VIP, para quem frequenta pelo menos 90% das aulas e faz pelo menos 90% das atividades.</p>
+        <div class="actions" style="margin-top:28px"><a class="btn gold" data-wa data-int="Garantia" href="https://wa.me/5561992247373" target="_blank" rel="noopener">Quero saber como funciona</a></div>
+      </div>
+      <ul>
+        <li>Aulas online e ao vivo, com professor</li>
+        <li>Individual, em dupla, em turmas pequenas ou para empresas</li>
+        <li>Aulas pensadas para o seu objetivo</li>
+        <li>Método testado ao longo de 8 anos</li>
+      </ul>
+    </div>
+  </section>
+
+  <!-- 9. COMO COMEÇAR -->
+  <section class="band">
+    <div class="wrap">
+      <div class="shead"><div><h2>Comece em três passos</h2><p class="lead" style="margin-top:12px">Não precisa saber inglês. A aula experimental mostra o seu nível e o melhor caminho para você.</p></div></div>
+      <ol class="steps three">
+        <li><h3>Chame no WhatsApp</h3><p>Conte o seu objetivo: trabalho, viagem, estudo ou aquele sonho antigo de falar inglês.</p></li>
+        <li><h3>Faça a aula experimental</h3><p>Online e ao vivo, para sentir o método na prática, já falando inglês.</p></li>
+        <li><h3>Escolha o seu formato</h3><p>VIP, T2, T3, T5 ou in company, de acordo com o seu nível, objetivo e rotina.</p></li>
+      </ol>
+    </div>
+  </section>
+
+  <!-- 10. DÚVIDAS -->
+  <section class="band sand">
+    <div class="wrap">
+      <div class="shead"><div><h2>Antes de você perguntar</h2></div></div>
+      <div class="faq">
+        <details><summary>Já tentei outros cursos e desisti. Por que agora seria diferente?</summary><p>Porque a ordem é outra. Em vez de começar pelas regras, você começa pela imagem e pelo som, e fala desde a primeira aula. A aula experimental mostra essa diferença na prática.</p></details>
+        <details><summary>Preciso saber alguma coisa de inglês?</summary><p>Não. A aula experimental mostra o seu momento e o seu objetivo, e o caminho é montado a partir daí, seja você iniciante ou esteja retomando o idioma.</p></details>
+        <details><summary>E a gramática, a leitura e a escrita?</summary><p>Elas não são estudadas separadas. Vêm naturalmente, enquanto você aprende a falar, como aconteceu com o português.</p></details>
+        <details><summary>Tenho pouco tempo. Consigo acompanhar?</summary><p>As aulas são online e ao vivo, e você participa de onde estiver. O horário é combinado de acordo com a sua rotina.</p></details>
+        <details><summary>Quanto custa?</summary><p>Horários e valores são combinados na aula experimental, de acordo com o formato escolhido.</p></details>
+        <details><summary>A Birds atende crianças?</summary><p>Sim. Para as crianças, a aula online é indicada conforme a idade e a maturidade, sempre depois de uma conversa com a família. Também atendemos jovens, adultos, terceira idade e empresas.</p></details>
+      </div>
+    </div>
+  </section>
+
+  <!-- 11. CHAMADA FINAL -->
+  <section class="band dark final">
+    <svg class="mapbg" viewBox="24 180 640 290" aria-hidden="true" style="right:auto;left:50%;transform:translate(-50%,-50%)"><use class="map" href="#bMap"/></svg>
+    <div class="wrap">
+      <h2>Pare de estudar inglês. Comece a falar.</h2>
+      <p class="lead">Agende a sua aula experimental e sinta, já na primeira aula, a diferença de aprender pelo caminho natural.</p>
+      <div class="actions">
+        <a class="btn gold" data-wa data-int="Aula experimental" href="https://wa.me/5561992247373" target="_blank" rel="noopener"><svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><use href="#waIco"/></svg>Agendar pelo WhatsApp</a>
+      </div>
+    </div>
+  </section>
+
+</main>
+
+<footer class="foot lp-foot">
+  <div class="wrap">
+    <div>
+      <span class="logo">
+        <svg viewBox="28 12 502 478" aria-hidden="true"><use class="ink" href="#bInk"/><use class="chest" href="#bChest" clip-path="url(#bClip)"/></svg>
+        <span class="wm"><b>BIRDS</b><i>IDIOMAS</i></span>
+      </span>
+      <p class="sig">Fluência para voar.</p>
+    </div>
+    <div>
+      <h4>Fale com a gente</h4>
+      <ul><li><a data-wa data-int="Aula experimental" href="https://wa.me/5561992247373" target="_blank" rel="noopener">WhatsApp (61) 99224-7373</a></li><li><a href="https://instagram.com/birdsidiomas" target="_blank" rel="noopener">Instagram @birdsidiomas</a></li><li><a href="/">Conheça o site completo</a></li></ul>
+    </div>
+  </div>
+  <div class="copy"><span>© <span id="yr">2026</span> Birds Idiomas</span><span>birdsidiomas.com.br</span></div>
+</footer>
+
+<a class="btn stick" data-wa data-int="Aula experimental" href="https://wa.me/5561992247373" target="_blank" rel="noopener"><svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><use href="#waIco"/></svg>Agendar aula experimental</a>
+
+<script>
+{
+const WA='5561992247373';
+const $=s=>document.querySelector(s),$$=s=>[...document.querySelectorAll(s)];
+const esc=v=>String(v).replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
+/* Depoimentos reais dos alunos, com autorização (os mesmos do site) */
+const Q=[
+  ['Já tinha tentado aprender inglês outras vezes, mas nunca conseguia manter a motivação. Dessa vez, aprender se tornou prazeroso.','Mariana','Analista financeira','T3'],
+  ['O método com imagens facilita muito o aprendizado. Consigo lembrar das palavras sem precisar ficar decorando.','Beatriz','Universitária','T3'],
+  ['Entendia bastante inglês, mas travava na hora de falar. As aulas me ajudaram a desenvolver mais confiança na conversação.','Gustavo','Desenvolvedor de software','VIP'],
+  ['Antes, ficava inseguro ao falar inglês no trabalho. Hoje consigo participar das reuniões com muito mais confiança.','Marcelo','Engenheiro civil','VIP'],
+  ['Meu filho espera ansiosamente pelas aulas e já começou a usar palavras em inglês espontaneamente em casa.','Patrícia','Mãe de aluno','VIP'],
+  ['Sempre achei que aprender inglês seria difícil. As aulas respeitam meu ritmo e tornam o aprendizado muito mais leve.','Helena','Psicóloga','VIP']
+];
+$('#quotes').innerHTML=Q.map(([t,n,w,f])=>`<blockquote><p>${esc(t)}</p><footer class="who"><strong>${esc(n)}</strong>${esc(w)}<br><span class="tag">${esc(f)}</span></footer></blockquote>`).join('');
+/* Mensagem pronta no WhatsApp: deixa claro que o contato veio desta página */
+const MSG={'Aula experimental':'Olá, Birds! Vim pela página do Método VOAR e quero agendar a minha aula experimental.','Garantia':'Olá, Birds! Vim pela página do Método VOAR e quero saber como funciona a garantia de fluência.'};
+$$('[data-wa]').forEach(a=>a.href='https://wa.me/'+WA+'?text='+encodeURIComponent(MSG[a.dataset.int]||MSG['Aula experimental']));
+/* Botão fixo no celular: aparece quando o botão da primeira tela sai de vista */
+const st=$('.stick'),hero=$('.lp-hero .actions');
+new IntersectionObserver(([e])=>st.classList.toggle('show',!e.isIntersecting)).observe(hero);
+$('#yr').textContent=new Date().getFullYear();
+}
+</script>
+</body>
+</html>
